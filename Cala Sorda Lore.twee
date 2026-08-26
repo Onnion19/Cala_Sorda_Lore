@@ -7,9 +7,12 @@ Cala Sorda Lore
   "ifid": "58A28A5F-CEA4-4BDB-B373-74A82B9574DC",
   "format": "SugarCube",
   "format-version": "2.37.3",
-  "start": "PassageDone",
+  "start": "Main Menu",
   "tag-colors": {
     "Fisherman": "blue",
+    "Chapel": "purple",
+    "Family": "orange",
+    "Shared": "yellow",
     "Lighthouse": "red",
     "Ending": "green"
   },
@@ -17,15 +20,131 @@ Cala Sorda Lore
 }
 
 
-:: Arrive at Lighthouse [Fisherman Lighthouse] {"position":"700,1500","size":"100,100"}
-[[Top or Bottom]] 
+:: Main Menu [Menu] {"position":"1000,75","size":"100,100"}
+<<set $time = 0>>
+<<set $route = "">>
+<<set $family = "">>
+<<set $dead_end = false>>
+<<set $ending_type = "">>
+<<set $family_memory = "">>
+<<set $family_custom = "">>
+<<set $family_warning = "">>
+
+<<set $followed_lighthouse = false>>
+<<set $trusted_instinct = false>>
+<<set $waited_for_lighthouse = false>>
+<<set $read_the_sea = false>>
+<<set $tonel_fell = false>>
+<<set $helped_tonel = false>>
+<<set $left_tonel = false>>
+<<set $arrived_at_port = false>>
+<<set $went_to_town_center = false>>
+<<set $went_to_lighthouse_path = false>>
+<<set $lighthouse_rockslide = false>>
+<<set $arrived_at_lighthouse = false>>
+<<set $climbed_top = false>>
+<<set $stayed_at_base = false>>
+<<set $reached_chapel = false>>
+
+<<set $priest_alive = true>>
+<<set $barrier_raised = false>>
+<<set $friends_reconciled = false>>
+<<set $warned_friends = false>>
+<<set $warned_harbour = false>>
+<<set $warned_salt_gardens = false>>
+<<set $helped_wounded = false>>
+<<set $sent_wounded_ahead = false>>
+
+<<set $search_count = 0>>
+<<set $searched_home = false>>
+<<set $searched_market = false>>
+<<set $searched_harbour = false>>
+<<set $found_mother = false>>
+<<set $found_sibling = false>>
+<<set $found_child = false>>
+<<set $family_found_count = 0>>
+<<set $followed_rumor = false>>
+
+<<set $bg = "images/main-menu.png">>
+
+<div class="scene-box">
+  <h1>Cala Sorda Lore</h1>
+
+  <p>
+    Tria una memòria familiar de la nit en què el mar va oblidar la lluna.
+    <br>
+    Cada ruta explica un tros diferent del mateix desastre.
+  </p>
+
+  <div class="choices">
+    [[La Família del Port->Fisherman Route]]
+    [[L’Ajudant de la Capella->Chapel Route]]
+    [[La Família Separada->Separated Family Route]]
+  </div>
+</div>
 
 
-:: ArriveAtPort [Fisherman] {"position":"675,1125","size":"100,100"}
-[[The Trembling Path]] 
+:: PassageDone [Utility] {"position":"800,-125","size":"100,100"}
+<<script>>
+const bg = State.variables.bg || "";
+if (bg) {
+  document.documentElement.style.setProperty("--scene-bg", `url("${bg}")`);
+}
+<</script>>
 
 
-:: Coming back late [Fisherman] {"position":"450,625","size":"100,100"}
+:: Fisherman Route [Fisherman] {"position":"150,300","size":"100,100"}
+<<set $route = "harbour_family">>
+<<set $family = "La Família del Port">>
+<<set $time = 0>>
+<<set $followed_lighthouse = false>>
+<<set $trusted_instinct = false>>
+<<set $waited_for_lighthouse = false>>
+<<set $read_the_sea = false>>
+<<set $tonel_fell = false>>
+<<set $helped_tonel = false>>
+<<set $left_tonel = false>>
+<<set $arrived_at_port = false>>
+<<set $went_to_town_center = false>>
+<<set $went_to_lighthouse_path = false>>
+<<set $lighthouse_rockslide = false>>
+<<set $arrived_at_lighthouse = false>>
+<<set $climbed_top = false>>
+<<set $stayed_at_base = false>>
+<<set $reached_chapel = false>>
+<<set $bg = "images/fisherman-family-morning.png">>
+
+<div class="scene-box">
+  <h1>La Família del Port</h1>
+
+  <p>
+    A Cala Sorda hi ha famílies que coneixen la mar millor que els camins de terra.
+    <br>
+    La meva n’és una.
+  </p>
+
+  <p>
+    Vivim del que la barca porta i del que el temps permet: xarxes, mans fredes,
+    cordes aspres, fusta molla, silenci abans de l’alba i tornades cansades quan
+    el sol ja baixa darrere els turons.
+  </p>
+
+  <p>
+    Aquell matí no semblava diferent de cap altre.
+    <br>
+    La mar era prou calmada. El cel era clar. El vell far reposava damunt del cap del nord, gris i quiet, com sempre.
+    <br>
+    Vam sortir abans de l’alba i, com tantes altres vegades, ens hi vam quedar més del compte.
+  </p>
+
+  <div class="choices">
+    [[Comencem el retorn cap a casa->Coming back late]]
+    [[Tornar al menú de famílies->Main Menu]]
+  </div>
+</div>
+
+
+:: Coming back late [Fisherman] {"position":"150,475","size":"100,100"}
 <<set $route = "harbour_family">>
 <<set $family = "La Família del Port">>
 <<set $bg = "images/harbour-family-returning-home.png">>
@@ -79,71 +198,150 @@ Cala Sorda Lore
 </div>
 
 
-:: Fisherman Route [Fisherman] {"position":"450,475","size":"100,100"}
+:: The light dies [Fisherman] {"position":"-100,650","size":"100,100"}
 <<set $route = "harbour_family">>
 <<set $family = "La Família del Port">>
-<<set $bg = "images/fisherman-family-morning.png">>
+<<set $followed_lighthouse = true>>
 
+<div class="scene-stage">
+  <img class="scene-bg" src="images/lighthouse-light-disappears.png" alt="">
 
-<div class="scene-box">
-  <h1>La Família del Port</h1>
+  <div class="fx-lighthouse-light"></div>
 
-  <p>
-    A Cala Sorda hi ha famílies que coneixen la mar millor que els camins de terra.
-  </p>
+  <div class="scene-box">
+    <h1>La llum que s’apaga</h1>
 
-  <p>
-    La meva n’és una.
-  </p>
+    <p>
+      Seguim el far.
+      <br><br>
+      Al principi, ningú discuteix la decisió. És el que hem fet sempre.
+    </p>
 
-  <p>
-    Vivim del que la barca porta i del que el temps permet. Xarxes, mans fredes,
-    cordes aspres, fusta molla, silenci abans de l’alba i tornades cansades quan
-    el sol ja baixa darrere els turons.
-  </p>
+    <p>
+      La proa gira cap a aquella llum estranya. El reflex verd i blau s’estira damunt l’aigua com un camí trencat.
+      <br><br>
+      I llavors, de cop, el far s’apaga.
+    </p>
 
-  <p>
-    No som rics. No som importants. Però tothom al poble coneix el nostre nom,
-    perquè cada casa de Cala Sorda ha menjat alguna vegada peix passat per les
-    nostres mans.
-  </p>
-
-  <p>
-    Aquell matí no semblava diferent de cap altre.
-  </p>
-
-  <p>
-    La mar era prou calmada. El cel era clar. El vell far reposava damunt del cap
-    del nord, gris i quiet, com sempre. Ningú el mirava gaire. Quan una cosa ha estat
-    allà tota la vida, acabes pensant que sempre hi serà.
-  </p>
-
-  <p>
-    Vam sortir abans de l’alba.
-  </p>
-
-  <p>
-    Algú va fer una broma sobre tornar abans de sopar. Algú altre va dir que,
-    si la pesca era bona, encara ens hi quedaríem una estona més.
-  </p>
-
-  <p>
-    I ens hi vam quedar.
-  </p>
-
-  <p>
-    Quan finalment vam girar cap a casa, Cala Sorda ja començava a encendre els
-    primers llums.
-  </p>
-
-  <div class="choices">
-    [[Comencem el retorn cap a casa->Coming back late]]
-    [[Tornar al menú de famílies->Main Menu]]
+    <div class="choices">
+      [[Esperem que el far torni a encendre’s.->Wait for the light house]]
+      [[Naveguem a les fosques.->Read the sea]]
+    </div>
   </div>
 </div>
 
 
-:: Follow instinct [Fisherman] {"position":"700,650","size":"100,100"}
+:: Wait for the light house [Fisherman] {"position":"-325,825","size":"100,100"}
+<<set $route = "harbour_family">>
+<<set $family = "La Família del Port">>
+<<set $followed_lighthouse = true>>
+<<set $waited_for_lighthouse = true>>
+<<set $no_return = true>>
+<<set $bg = "images/wait-for-lighthouse.png">>
+
+<div class="scene-box">
+  <h1>Esperar la llum</h1>
+
+  <p>
+    Decidim esperar.
+    <br>
+    Abaixem la vela i deixem la barca quieta, com si no moure’ns pogués fer que el món tornés al seu lloc.
+    <br>
+    El far tornarà.
+    <br>
+    Ho penso una vegada. Després una altra.
+    <br>
+    Després només m’ho repeteixo.
+  </p>
+
+  <p>
+    Però la llum no torna.
+    <br>
+    El cap del nord s’ha perdut dins la foscor. La costa ja no és una línia, només una taca baixa i incerta.
+    <br>
+    L’aigua colpeja el buc per un costat. Després per l’altre. Després des de sota.
+  </p>
+
+  <p>
+    Llavors veiem la claror sota la barca.
+    <br>
+    No ve del cel. No ve del far. Neix al fons del mar, freda i blava, com un ull obrint-se sota l’aigua.
+    <br>
+    Els peixos pugen de panxa enlaire, pàl·lids, brillants.
+  </p>
+
+  <p>
+    La meva mare diu que no miri.
+    <br>
+    Però ja l’he mirada.
+    <br>
+    I durant un instant em sembla veure el far allà baix.
+    <br>
+    No sobre el penya-segat.
+    <br>
+    Sota el mar.
+  </p>
+
+  <p>
+    La barca es mou.
+    <br>
+    Ningú ha pres els rems.
+    <br>
+    Ningú ha alçat la vela.
+    <br>
+    Però la barca es mou igualment.
+  </p>
+
+  <div class="choices">
+    [[La deixem portar-nos. Ja no sabem cap on és casa.->Sea Ending Dead]]
+  </div>
+</div>
+
+
+:: Read the sea [Fisherman] {"position":"125,825","size":"100,100"}
+<<set $followed_lighthouse = true>>
+<<set $read_the_sea = true>>
+<<set $time += 1>>
+<<set $bg = "images/read-the-sea.png">>
+
+<div class="scene-box">
+  <h1>Navegar a les fosques</h1>
+
+  <p>
+    No esperem més.
+    <br>
+    El far no torna, i quedar-nos quiets al mig d’aquesta aigua em sembla pitjor que avançar sense veure-hi.
+  </p>
+
+  <p>
+    Baixem la vela a mitges i deixem que la barca respongui al pes del mar.
+    <br>
+    No busco la llum. Busco el so de les roques, l’olor del port, el corrent fred que sempre passa abans de la bocana.
+  </p>
+
+  <p>
+    Però res encaixa del tot.
+    <br>
+    La costa sembla moure’s entre la boira. Cada correcció ens salva un pam i ens roba un instant.
+  </p>
+
+  <p>
+    Finalment veiem fanalets petits entre les cases baixes del port.
+    <br>
+    Arribem malament, massa de costat, però arribem.
+  </p>
+
+  <div class="choices">
+    <<if $time >= 3>>
+      [[Baixem al port massa tard.->TooLateDeadEnd]]
+    <<else>>
+      [[Baixem al port.->ArriveAtPort]]
+    <</if>>
+  </div>
+</div>
+
+
+:: Follow instinct [Fisherman] {"position":"400,650","size":"100,100"}
 <<set $route = "harbour_family">>
 <<set $family = "La Família del Port">>
 <<set $trusted_instinct = true>>
@@ -191,9 +389,48 @@ Cala Sorda Lore
 </div>
 
 
-:: Help Tonel [Fisherman] {"position":"500,925","size":"100,100"}
+:: Uneven Tide [Fisherman] {"position":"400,825","size":"100,100"}
 <<set $route = "harbour_family">>
 <<set $family = "La Família del Port">>
+<<set $trusted_instinct = true>>
+<<set $tonel_fell = true>>
+<<set $bg = "images/tonel-overboard.png">>
+
+<div class="scene-box">
+  <h1>En Tonel</h1>
+
+  <p>
+    En Tonel és a l’aigua.
+    <br>
+    Durant un instant només veig braços, escuma i la seva cara blanca sota la claror malalta del cel.
+  </p>
+
+  <p>
+    La barca encara avança, però no sé si cap a terra o cap a les roques.
+    <br>
+    La costa és allà davant, fosca i propera. Massa propera.
+	<br>
+    La meva mare m’agafa pel braç.
+    <br>
+    El meu pare crida que no ens aturem, que si perdem la línia ens trencarem contra l’escull.
+  </p>
+
+  <p>
+    Tinc un rem a l’abast.
+    <br>
+    També tinc la corda de proa entre els peus.
+    <br>
+    I tinc un batec de temps abans que la decisió la prengui la mar per mi.
+  </p>
+
+  <div class="choices">
+    [[Intento ajudar en Tonel.->Help Tonel]]
+    [[Seguim endavant. Si ens aturem, morirem tots.->Keep Moving]]
+  </div>
+</div>
+
+
+:: Help Tonel [Fisherman] {"position":"250,1000","size":"100,100"}
 <<set $helped_tonel = true>>
 <<set $time += 1>>
 <<set $bg = "images/help-tonel.png">>
@@ -214,70 +451,656 @@ Cala Sorda Lore
   </p>
 
   <p>
-    La mar no ajuda.
+    Altres barques avancen cap al port mentre nosaltres ens quedem enrere.
     <br>
-    Cada cop que sembla que el tenim a tocar, una onada l’arrossega de costat. No cap endins. No cap a terra. De costat, com si l’aigua no sabés quin camí seguir.
+    Finalment en Tonel agafa el rem i entre tots l’estirem dins la barca, tossint aigua sobre les xarxes.
   </p>
 
   <p>
-    Veig altres barques avançant cap al port.
+    És viu.
     <br>
-    Algunes passen lluny, inclinades, plenes de gent que no mira enrere. Altres només són ombres entre l’escuma.
-    <br>
-    Nosaltres ens quedem enrere.
-  </p>
-
-  <p>
-    Finalment, en Tonel agafa el rem.
-    <br>
-    Entre tots l’estirem dins la barca. Cau sobre les xarxes, tossint aigua i tremolant tan fort que sembla que se li trenquin els ossos.
+    Però hem perdut temps.
   </p>
 
   <div class="choices">
-    [[Continuem cap al port.->ArriveAtPort]]
+    <<if $time >= 3>>
+      [[Continuem massa tard.->TooLateDeadEnd]]
+    <<else>>
+      [[Continuem cap al port.->ArriveAtPort]]
+    <</if>>
   </div>
 </div>
 
 
-:: Keep Moving [Fisherman] {"position":"725,950","size":"100,100"}
-[[ArriveAtPort]] 
+:: Keep Moving [Fisherman] {"position":"550,1000","size":"100,100"}
+<<set $route = "harbour_family">>
+<<set $family = "La Família del Port">>
+<<set $left_tonel = true>>
+<<set $helped_tonel = false>>
+<<set $bg = "images/keep-moving.png">>
+
+<div class="scene-box">
+  <h1>Seguir endavant</h1>
+
+  <p>
+    No ens aturem.
+    <br>
+    Ho decideixo jo, o ho decideix la por, o ho decideix la mar abans que cap de nosaltres pugui dir-ho en veu alta.
+  </p>
+
+  <p>
+    En Tonel encara és a l’aigua.
+    <br>
+    El veig una vegada més entre l’escuma, una mà oberta, la boca buscant aire.
+    <br>
+    Després la barca cau rere una onada i el perdo de vista.
+  </p>
+
+  <p>
+    El meu pare crida que m’agaﬁ al banc.
+    <br>
+    La meva mare no crida. Aquest silenci seu pesa més que qualsevol crit.
+  </p>
+
+  <p>
+    La costa s’acosta massa de pressa.
+    <br>
+    Roques negres, fanals baixos, gent corrent pel moll.
+    <br>
+    Arribem abans que altres barques, però el temps que hem guanyat no sembla una victòria.
+  </p>
+
+  <p>
+    No miro enrere.
+    <br>
+    Si ho faig, sé que encara el veuré.
+  </p>
+
+  <div class="choices">
+    [[Arribem al port.->ArriveAtPort]]
+  </div>
+</div>
 
 
-:: Lighthouse Danger [Fisherman Lighthouse] {"position":"700,1375","size":"100,100"}
-[[Arrive at Lighthouse]] 
+:: ArriveAtPort [Fisherman Shared] {"position":"400,1175","size":"100,100"}
+<<set $arrived_at_port = true>>
+<<set $bg = "images/arrive-at-port.png">>
+
+<div class="scene-box">
+  <h1>El port</h1>
+
+  <<if $route is "harbour_family">>
+    <<if $helped_tonel>>
+      <p>
+        Arribem al port tard i malament.
+        <br>
+        En Tonel tremola sobre les xarxes, viu però massa pàl·lid. Altres barques ja han passat davant nostre.
+      </p>
+    <<elseif $left_tonel>>
+      <p>
+        Arribem al port massa de pressa.
+        <br>
+        Algú ens ajuda a lligar la barca, però quan pregunten qui falta, el nom d’en Tonel em queda clavat a la gola.
+      </p>
+    <<else>>
+      <p>
+        Arribem al port sense entendre com.
+        <br>
+        La barca rasca pedra, la marea empeny malament i el moll és ple de veus trencades.
+      </p>
+    <</if>>
+  <<else>>
+    <p>
+      El port és un caos de fusta, escuma i crits.
+      <br>
+      Barques mig trencades arriben de costat, altres no arriben gens, i ningú sembla saber d’on ve realment la marea.
+    </p>
+  <</if>>
+
+  <p>
+    Des del centre del poble arriben veus humanes i fanals que es mouen en fila.
+    <br>
+    Al nord, el far continua dret sobre el penya-segat, massa fosc i massa quiet.
+  </p>
+
+  <div class="choices">
+    [[Anem cap al centre del poble.->Town Center]]
+    [[Pugem cap al far. Si el poble s’enfonsa, el terreny alt pot salvar-nos.->The Trembling Path]]
+  </div>
+</div>
 
 
-:: Lighthouse ending dead [Ending Fisherman Lighthouse] {"position":"800,1750","size":"100,100"}
-[[Main Menu]] 
+:: Town Center [Shared Common] {"position":"775,1375","size":"100,100"}
+<<set $went_to_town_center = true>>
+<<set $bg = "images/town-center-rope-line.png">>
+
+<div class="scene-box">
+  <h1>El centre del poble</h1>
+
+  <p>
+    Quan arribo al centre, ja no sembla el centre de res.
+    <br>
+    Els fanals tremolen. Les portes s’obren i es tanquen. Algú ha començat a lligar cordes entre finestres, pals i baranes, com si el poble intentés cosir-se abans d’esquinçar-se.
+  </p>
+
+  <<if $route is "harbour_family">>
+    <p>
+      Encara noto la mar a la roba.
+      <br>
+      El port queda darrere meu, ple de crits, fusta trencada i noms que ningú acaba de respondre.
+    </p>
+  <</if>>
+
+  <<if $route is "chapel_helper">>
+    <p>
+      La veu del capellà encara em crema a l’orella:
+      <br>
+      “Cap a la barrera. Ningú sol.”
+    </p>
+  <</if>>
+
+  <<if $route is "separated_family">>
+    <p>
+      Busco cares entre la gent.
+      <br>
+      Cada crit em sembla un nom conegut.
+    </p>
+  <</if>>
+
+  <div class="choices">
+    [[Segueixo les cordes cap a la capella.->Chapel Shelter]]
+
+    <<link "M’aturo a ajudar a guiar gent pels carrers.">>
+      <<set $time += 1>>
+      <<if $time >= 3>>
+        <<goto "TooLateDeadEnd">>
+      <<else>>
+        <<goto "Rope Line Help">>
+      <</if>>
+    <</link>>
+
+    [[Intento pujar cap al far.->The Trembling Path]]
+  </div>
+</div>
 
 
-:: Lighthouse ending good [Fisherman Lighthouse Ending] {"position":"600,1750","size":"100,100"}
-[[Main Menu]] 
+:: Rope Line Help [Shared Common] {"position":"875,1550","size":"100,100"}
+<<set $bg = "images/rope-line-help.png">>
+
+<div class="scene-box">
+  <h1>La línia de corda</h1>
+
+  <p>
+    M’aturo.
+    <br>
+    No és una decisió gran. Només una mà sobre una corda, una porta que s’obre, una veu que diu noms en veu alta perquè ningú quedi enrere.
+  </p>
+
+  <p>
+    Ajudem a passar infants, gent gran i persones ferides d’una casa a l’altra.
+    <br>
+    El poble sembla una xarxa mal feta, però encara aguanta.
+  </p>
+
+  <p>
+    Quan finalment torno a mirar cap a la capella, la llum blava ja ha baixat més del cel.
+    <br>
+    He ajudat.
+    <br>
+    I he perdut temps.
+  </p>
+
+  <div class="choices">
+    [[Segueixo cap a la capella.->Chapel Shelter]]
+  </div>
+</div>
 
 
-:: Main Menu {"position":"700,375","size":"100,100"}
-<<set $time = 0>>
+:: Chapel Shelter [Shared Ending Common] {"position":"1500,2400","size":"100,100"}
+<<if $time >= 3>>
+  <<goto "TooLateDeadEnd">>
+<</if>>
+<<set $reached_chapel = true>>
+<<set $bg = "images/chapel-shelter.png">>
 
-[[Fisherman Route]] 
+<div class="scene-box">
+  <h1>La capella</h1>
+
+  <p>
+    La capella és petita per a tanta por.
+    <br>
+    Hi ha gent asseguda a terra, gent dreta contra les parets, gent molla fins als ossos. Les espelmes tremolen, però continuen enceses.
+  </p>
+
+  <p>
+    Ningú sap què passa.
+    <br>
+    Uns diuen tempesta. Altres, càstig. Altres no diuen res, perquè han vist massa coses.
+  </p>
+
+  <<if $route is "harbour_family">>
+    <<if $helped_tonel>>
+      <p>
+        Quan dic el nom d’en Tonel, ell aixeca una mà tremolosa.
+        <br>
+        I per primera vegada des que la nit ha començat, puc respirar.
+      </p>
+    <<elseif $left_tonel>>
+      <p>
+        Quan arriba el nom d’en Tonel, ningú respon.
+        <br>
+        La capella és plena de gent, però jo només sento aquell buit.
+      </p>
+    <<else>>
+      <p>
+        Dic els noms de la meva família un a un.
+        <br>
+        Els dic perquè són aquí. Els dic perquè encara puc.
+      </p>
+    <</if>>
+  <</if>>
+
+  <<if $route is "chapel_helper">>
+    <p>
+      El capellà cau de genolls davant l’altar.
+      <br>
+      La barrera tremola amb ell, però no es trenca.
+    </p>
+  <</if>>
+
+  <<if $route is "separated_family">>
+    <p>
+      Repasso els noms dels meus.
+      <br>
+      Els que he trobat. Els que no. Els que encara espero sentir a la porta.
+    </p>
+  <</if>>
+
+  <p>
+    A fora, el cel comença a obrir-se amb una llum blava i morada que no pertany a cap alba.
+    <br>
+    Dins, algú ens fa repetir els noms dels qui han arribat.
+  </p>
+
+  <div class="choices">
+    [[Recordar aquesta nit.->Route Memory]]
+  </div>
+</div>
 
 
-:: PassageDone {"position":"675,200","size":"100,100"}
-<<script>>
-const bg = State.variables.bg || "";
-if (bg) {
-  document.documentElement.style.setProperty("--scene-bg", `url("${bg}")`);
-}
-<</script>>
-
-[[Main Menu]] 
-
-
-:: Read the sea [Fisherman] {"position":"275,950","size":"100,100"}
-[[ArriveAtPort]] 
+:: Route Memory [Shared Common] {"position":"1500,2625","size":"100,100"}
+<<if $route is "harbour_family">>
+  <<goto "Harbour Family Memory">>
+<<elseif $route is "chapel_helper">>
+  <<goto "Chapel Family Memory">>
+<<elseif $route is "separated_family">>
+  <<goto "Separated Family Memory">>
+<<else>>
+  <<goto "Main Menu">>
+<</if>>
 
 
+:: Harbour Family Memory [Ending Fisherman] {"position":"825,2625","size":"100,100"}
+<<set $ending_type = "harbour_family_memory">>
+<<set $bg = "images/harbour-family-memory.png">>
 
-:: Sea Ending Dead [Ending Fisherman] {"position":"50,1100","size":"100,100"}
+<div class="scene-box">
+  <h1>El que la família recorda</h1>
+
+  <<if $helped_tonel>>
+    <<set $family_memory = "Primer les mans, després les barques.">>
+    <<set $family_custom = "Abans de descarregar res, la família compta totes les persones.">>
+    <<set $family_warning = "Cap ferit queda mai sol prop de l’aigua.">>
+
+    <p>
+      La vostra família va perdre temps aquella nit.
+      <br>
+      Potser per això algunes coses es van perdre per sempre.
+      <br>
+      Però en Tonel va viure.
+    </p>
+
+    <p>
+      Des d’aleshores, a casa vostra es diu:
+      <br>
+      <em>“Primer les mans, després les barques.”</em>
+    </p>
+  <<elseif $left_tonel>>
+    <<set $family_memory = "El mar pren primer els qui queden sols.">>
+    <<set $family_custom = "Ningú surt de nit sense una corda lligada a algú altre.">>
+    <<set $family_warning = "Córrer cap a ajuda no és el mateix que quedar-se.">>
+
+    <p>
+      La vostra família va arribar al port.
+      <br>
+      Però durant generacions, ningú va explicar aquesta història sense abaixar la veu quan apareixia el nom d’en Tonel.
+    </p>
+
+    <p>
+      Des d’aleshores, a casa vostra es diu:
+      <br>
+      <em>“El mar pren primer els qui queden sols.”</em>
+    </p>
+  <<elseif $read_the_sea>>
+    <<set $family_memory = "La costa es pot trobar sense llum, però no sense calma.">>
+    <<set $family_custom = "Abans de sortir de nit, la família mira tres vegades la línia de costa.">>
+    <<set $family_warning = "No tota llum que guia porta a casa.">>
+
+    <p>
+      La vostra família no va esperar el far.
+      <br>
+      Va llegir la mar fins i tot quan la mar ja no volia ser llegida.
+    </p>
+
+    <p>
+      Des d’aleshores, a casa vostra es diu:
+      <br>
+      <em>“No tota llum que guia porta a casa.”</em>
+    </p>
+  <<else>>
+    <<set $family_memory = "Quan la nit no té nord, busca mans humanes.">>
+    <<set $family_custom = "La família guarda sempre una corda seca prop de la porta.">>
+    <<set $family_warning = "No et separis quan el mar canvia de veu.">>
+
+    <p>
+      La vostra família va sobreviure perquè va deixar de buscar respostes sola.
+      <br>
+      Va buscar gent. Veus. Mans. Cordes.
+    </p>
+
+    <p>
+      Des d’aleshores, a casa vostra es diu:
+      <br>
+      <em>“Quan la nit no té nord, busca mans humanes.”</em>
+    </p>
+  <</if>>
+
+  <p>
+    Porta aquest record a la Sessió 0.
+  </p>
+
+  <div class="choices">
+    [[Tornar al menú de famílies->Main Menu]]
+  </div>
+</div>
+
+
+:: The Trembling Path [Shared Lighthouse] {"position":"175,1375","size":"100,100"}
+<<set $went_to_lighthouse_path = true>>
+<<set $bg = "images/trembling-path.png">>
+
+<div class="scene-box">
+  <h1>El camí que tremola</h1>
+
+  <p>
+    Pugem cap al far.
+    <br>
+    Des de baix semblava una decisió sensata. Terreny alt. Pedra antiga. Un lloc des d’on entendre el que passa.
+  </p>
+
+  <p>
+    Però el camí no és com el recordo.
+    <br>
+    De vegades sembla massa curt. De vegades massa llarg. Les pedres es mouen sota els peus com si la muntanya respirés.
+  </p>
+
+  <<if $route is "harbour_family" && $helped_tonel>>
+    <p>
+      En Tonel gairebé no pot caminar.
+      <br>
+      El portem entre dos, però cada passa ens roba força. A sota, el poble crida. A dalt, el far resta mut.
+    </p>
+
+    <p>
+      Llavors la terra tremola de debò.
+      <br>
+      Una esquerda s’obre al camí, i sento el so de pedra gran desprenent-se més amunt.
+    </p>
+
+    <div class="choices">
+      [[Continuem junts. No el deixaré enrere.->Lighthouse Danger]]
+      [[El deixem a resguard i pujo sol cap al far.->Arrive at Lighthouse]]
+      [[Tornem enrere cap al poble.->Town Center]]
+    </div>
+  <<else>>
+    <p>
+      Pujo sense saber si avanço cap a un refugi o cap a una trampa.
+      <br>
+      A sota, el poble queda cada vegada més lluny. A dalt, el far sembla esperar.
+    </p>
+
+    <div class="choices">
+      [[Continuo fins al far.->Arrive at Lighthouse]]
+      [[Torno enrere cap al poble.->Town Center]]
+    </div>
+  <</if>>
+</div>
+
+
+:: Lighthouse Danger [Shared Lighthouse Ending] {"position":"-75,1550","size":"100,100"}
+<<set $lighthouse_rockslide = true>>
+<<set $bg = "images/lighthouse-rockslide.png">>
+
+<div class="scene-box">
+  <h1>La pedra cau</h1>
+
+  <p>
+    Continuem junts.
+    <br>
+    No sé si és amor, tossuderia o por de viure amb una altra absència.
+  </p>
+
+  <p>
+    El camí pesa més a cada passa.
+    <br>
+    Llavors el capdamunt es trenca. No hi ha temps de córrer. Només una ombra enorme, roca contra roca, i el cos caient cap a terra.
+  </p>
+
+  <p>
+    Quan torno a obrir els ulls, no puc moure’m.
+    <br>
+    A sobre nostre, el cel comença a esquinçar-se en blau i morat.
+    <br>
+    És terrible.
+    <br>
+    És bellíssim.
+  </p>
+
+  <div class="choices">
+    [[Miro el cel fins que la llum ho omple tot.->Lighthouse ending dead]]
+  </div>
+</div>
+
+
+:: Arrive at Lighthouse [Shared Lighthouse] {"position":"225,1550","size":"100,100"}
+<<set $arrived_at_lighthouse = true>>
+<<set $bg = "images/arrive-at-lighthouse.png">>
+
+<div class="scene-box">
+  <h1>Als peus del far</h1>
+
+  <p>
+    Arribo al far sense saber ben bé com.
+    <br>
+    El camí queda darrere meu, trencat per esquerdes i boira. A sota, Cala Sorda sembla petita, plena de llums que corren.
+  </p>
+
+  <p>
+    El far no il·lumina el mar.
+    <br>
+    La llanterna és fosca, però les pedres vibren sota la mà, com si a dins hi hagués un so que no puc sentir.
+  </p>
+
+  <p>
+    La porta és oberta.
+    <br>
+    A dalt, la cambra de la llum espera.
+    <br>
+    A baix, la base de pedra sembla més antiga que el mateix poble.
+  </p>
+
+  <div class="choices">
+    [[Entro al far.->Top or Bottom]]
+  </div>
+</div>
+
+
+:: Top or Bottom [Fisherman Lighthouse] {"position":"225,1725","size":"100,100"}
+<<set $bg = "images/top-or-bottom.png">>
+
+<div class="scene-box">
+  <h1>Dalt o baix</h1>
+
+  <p>
+    A dins, el far és més fosc que la nit.
+    <br>
+    L’escala puja en cercles estrets cap a la llanterna. La pedra de la base, en canvi, tremola sota els meus peus.
+  </p>
+
+  <p>
+    Des de dalt podria veure tota la cala.
+    <br>
+    Des de baix potser la pedra em protegirà.
+  </p>
+
+  <p>
+    Llavors arriba una llum per les finestres.
+    <br>
+    No ve del far.
+    <br>
+    Ve del cel.
+  </p>
+
+  <div class="choices">
+    <<link "Pugo fins a la llanterna. Necessito veure què passa.">>
+      <<set $climbed_top = true>>
+      <<goto "Lighthouse ending dead">>
+    <</link>>
+
+    <<link "Em quedo a la base, contra la pedra.">>
+      <<set $stayed_at_base = true>>
+      <<goto "Lighthouse ending good">>
+    <</link>>
+  </div>
+</div>
+
+
+:: Lighthouse ending dead [Ending Fisherman Lighthouse] {"position":"25,1900","size":"100,100"}
+<<set $ending_type = "lighthouse_dead">>
+<<set $bg = "images/lighthouse-ending-dead.png">>
+
+<div class="scene-box">
+  <<if $lighthouse_rockslide>>
+    <h1>Sota el camí trencat</h1>
+
+    <p>
+      El cel s’obre sobre nosaltres com una ferida.
+      <br>
+      Blau. Morat. Blanc.
+      <br>
+      Colors que no haurien de tocar la terra.
+    </p>
+
+    <p>
+      No sento el mar.
+      <br>
+      No sento el poble.
+      <br>
+      Només la respiració trencada d’en Tonel, o el record d’haver-la sentit.
+    </p>
+
+    <p>
+      Després la llum cau.
+      <br>
+      I la nit ja no té forma.
+    </p>
+  <<else>>
+    <h1>La llum que trenca</h1>
+
+    <p>
+      Pujo fins a la llanterna.
+      <br>
+      Des d’allà, Cala Sorda sencera queda sota meu: el port, les cases, la capella, les barques disperses.
+    </p>
+
+    <p>
+      Durant un instant crec que he triat bé.
+      <br>
+      Després el cel es trenca.
+    </p>
+
+    <p>
+      La llum no entra per la finestra.
+      <br>
+      Ho travessa tot.
+      <br>
+      Vidre, pedra, pell, pensament.
+    </p>
+
+    <p>
+      El capdamunt del far desapareix en una explosió blanca i violeta.
+      <br>
+      Jo desaparec amb ell.
+    </p>
+  <</if>>
+
+  <div class="choices">
+    [[Aquest record queda trencat.->Main Menu]]
+  </div>
+</div>
+
+
+:: Lighthouse ending good [Fisherman Lighthouse Ending] {"position":"425,1900","size":"100,100"}
+<<set $ending_type = "lighthouse_base_survivor">>
+<<set $family_memory = "Algunes llums no miren cap al mar.">>
+<<set $family_custom = "Abans d’entrar en una torre, la família toca la pedra del terra.">>
+<<set $family_warning = "Quan el far crema estrany, queda’t sota el seu ull.">>
+<<set $bg = "images/lighthouse-ending-good.png">>
+
+<div class="scene-box">
+  <h1>Sota la llum</h1>
+
+  <p>
+    Em quedo a la base.
+    <br>
+    M’enganxo a la pedra freda i tanco els ulls quan el cel es torna massa clar.
+  </p>
+
+  <p>
+    A dalt, el far esclata.
+    <br>
+    La torre tremola com una campana enorme. La pedra cau. El vidre plou sobre els graons.
+  </p>
+
+  <p>
+    Però la base aguanta.
+    <br>
+    I durant un batec, abans que la foscor torni, veig una cosa que no sé explicar.
+  </p>
+
+  <p>
+    La llum del far no apunta cap al mar.
+    <br>
+    Apunta cap avall.
+    <br>
+    Cap a dins de l’illa.
+  </p>
+
+  <p>
+    Després no recordo com vaig tornar.
+    <br>
+    Només recordo la pedra sota les mans i aquella certesa impossible:
+    <br>
+    el far guardava alguna cosa que no era el port.
+  </p>
+
+  <div class="choices">
+    [[Portar aquest record a la família.->Main Menu]]
+  </div>
+</div>
+
+
+:: Sea Ending Dead [Ending Fisherman Sea] {"position":"-325,1025","size":"100,100"}
 <<set $dead_end = true>>
 <<set $ending_type = "sea_dead_end">>
 <<set $bg = "images/sea-dead-end.png">>
@@ -342,159 +1165,989 @@ if (bg) {
 </div>
 
 
-:: The Trembling Path [Fisherman] {"position":"700,1250","size":"100,100"}
-[[Lighthouse Danger]] 
-
-
-
-:: The light dies [Fisherman] {"position":"150,725","size":"100,100"}
-<<set $route = "harbour_family">>
-<<set $family = "La Família del Port">>
-<<set $followed_lighthouse = true>>
-
-<div class="scene-stage">
-  <img class="scene-bg" src="images/lighthouse-light-disappears.png" alt="">
-
-  <div class="fx-lighthouse-light"></div>
-
-  <div class="scene-box">
-    <h1>La llum que s’apaga</h1>
-
-    <p>
-      Seguim el far.
-      <br><br>
-      Al principi, ningú discuteix la decisió. És el que hem fet sempre.
-    </p>
-
-    <p>
-      La proa gira cap a aquella llum estranya. El reflex verd i blau s’estira damunt l’aigua com un camí trencat.
-      <br><br>
-      I llavors, de cop, el far s’apaga.
-    </p>
-
-    <div class="choices">
-      [[Esperem que el far torni a encendre’s.->Wait for the light house]]
-      [[Naveguem a les fosques.->Read the sea]]
-    </div>
-  </div>
-</div>
-
-
-:: Top or Bottom [Fisherman Lighthouse] {"position":"700,1625","size":"100,100"}
-[[Lighthouse ending dead]] 
-[[Lighthouse ending good]] 
-
-
-
-:: Uneven Tide [Fisherman] {"position":"600,775","size":"100,100"}
-<<set $route = "harbour_family">>
-<<set $family = "La Família del Port">>
-<<set $trusted_instinct = true>>
-<<set $tonel_fell = true>>
-<<set $bg = "images/tonel-overboard.png">>
+:: TooLateDeadEnd [Ending Shared Common] {"position":"2825,2125","size":"100,100"}
+<<set $dead_end = true>>
+<<set $ending_type = "too_late">>
+<<set $bg = "images/too-late-dead-end.png">>
 
 <div class="scene-box">
-  <h1>En Tonel</h1>
+  <h1>Massa tard</h1>
 
   <p>
-    En Tonel és a l’aigua.
+    Entenc que hem trigat massa abans que ningú ho digui.
     <br>
-    Durant un instant només veig braços, escuma i la seva cara blanca sota la claror malalta del cel.
+    No és una campana. No és un crit. No és una ordre.
+    <br>
+    És la manera com tota Cala Sorda sembla quedar-se sense aire alhora.
   </p>
 
   <p>
-    La barca encara avança, però no sé si cap a terra o cap a les roques.
+    El cel s’obre sobre el poble.
     <br>
-    La costa és allà davant, fosca i propera. Massa propera.
-	<br>
-    La meva mare m’agafa pel braç.
+    Blau, morat i blanc. Bellíssim. Impossible.
     <br>
-    El meu pare crida que no ens aturem, que si perdem la línia ens trencarem contra l’escull.
+    Durant un instant, tots mirem amunt com si mirar-ho prou estona pogués explicar-ho.
   </p>
 
   <p>
-    Tinc un rem a l’abast.
+    Després arriba la força.
     <br>
-    També tinc la corda de proa entre els peus.
+    Les portes cedeixen. Les cordes es trenquen. Les pedres tremolen sota els peus.
+  </p>
+
+  <<if $route is "harbour_family">>
+    <p>
+      Encara tinc gust de sal a la boca.
+      <br>
+      Encara penso en el port.
+    </p>
+  <</if>>
+
+  <<if $route is "chapel_helper">>
+    <p>
+      Penso en la barrera.
+      <br>
+      Penso que potser hauria d’haver tornat abans.
+    </p>
+  <</if>>
+
+  <<if $route is "separated_family">>
+    <p>
+      Penso en els noms que encara no he trobat.
+      <br>
+      I en els que he trobat massa tard.
+    </p>
+  <</if>>
+
+  <p>
+    L’últim que penso és que hauríem d’haver corregut abans.
     <br>
-    I tinc un batec de temps abans que la decisió la prengui la mar per mi.
+    O haver deixat alguna cosa enrere.
   </p>
 
   <div class="choices">
-    [[Intento ajudar en Tonel.->Help Tonel]]
-    [[Seguim endavant. Si ens aturem, morirem tots.->Keep Moving]]
+    [[Aquest record es perd amb la nit.->Main Menu]]
   </div>
 </div>
 
 
-:: Wait for the light house [Fisherman] {"position":"75,950","size":"100,100"}
-<<set $route = "harbour_family">>
-<<set $family = "La Família del Port">>
-<<set $followed_lighthouse = true>>
-<<set $waited_for_lighthouse = true>>
-<<set $no_return = true>>
-<<set $bg = "images/wait-for-lighthouse.png">>
+:: Chapel Route [Chapel] {"position":"1250,300","size":"100,100"}
+<<set $route = "chapel_helper">>
+<<set $family = "L’Ajudant de la Capella">>
+<<set $time = 0>>
+<<set $priest_alive = true>>
+<<set $barrier_raised = false>>
+<<set $friends_reconciled = false>>
+<<set $warned_friends = false>>
+<<set $warned_harbour = false>>
+<<set $warned_salt_gardens = false>>
+<<set $helped_wounded = false>>
+<<set $sent_wounded_ahead = false>>
+<<set $reached_chapel = false>>
+<<set $bg = "images/chapel-ordinary-morning.png">>
 
 <div class="scene-box">
-  <h1>Esperar la llum</h1>
+  <h1>L’Ajudant de la Capella</h1>
 
   <p>
-    Decidim esperar.
+    Jo no faig miracles.
     <br>
-    Abaixe’m la vela i deixem la barca quieta, com si no moure’ns pogués fer que el món tornés al seu lloc.
-    <br>
-    El far tornarà.
-    <br>
-    Ho penso una vegada. Després una altra.
-    <br>
-    Després només m’ho repeteixo.
+    Encenc espelmes, netejo cera, porto aigua, apunto noms i obro la porta quan algú truca massa fluix per voler ser escoltat.
   </p>
 
   <p>
-    Però la llum no torna.
+    El capellà diu que això també és servir.
     <br>
-    El cap del nord s’ha perdut dins la foscor. La costa ja no és una línia, només una taca baixa i incerta.
-    <br>
-    L’aigua colpeja el buc per un costat. Després per l’altre. Després des de sota.
-  </p>
-
-  <p>
-    Llavors veiem la claror sota la barca.
-    <br>
-    No ve del cel. No ve del far. Neix al fons del mar, freda i blava, com un ull obrint-se sota l’aigua.
-    <br>
-    Els peixos pugen de panxa enlaire, pàl·lids, brillants.
-  </p>
-
-  <p>
-    La meva mare diu que no miri.
-    <br>
-    Però ja l’he mirada.
-    <br>
-    I durant un instant em sembla veure el far allà baix.
-    <br>
-    No sobre el penya-segat.
-    <br>
-    Sota el mar.
-  </p>
-
-  <p>
-    La barca es mou.
-    <br>
-    Ningú ha pres els rems.
-    <br>
-    Ningú ha alçat la vela.
-    <br>
-    Però la barca es mou igualment.
+    Aquell vespre encara m’ho creia d’una manera senzilla.
   </p>
 
   <div class="choices">
-    [[La deixem portar-nos. Ja no sabem cap on és casa.->Sea Ending Dead]]
+    [[Començar el vespre a la capella.->Chapel Ordinary Morning]]
+    [[Tornar al menú de famílies->Main Menu]]
   </div>
 </div>
 
 
-:: StoryStylesheet [stylesheet]
+:: Chapel Ordinary Morning [Chapel] {"position":"1250,475","size":"100,100"}
+<<set $bg = "images/chapel-ordinary-morning.png">>
+
+<div class="scene-box">
+  <h1>La capella abans del crit</h1>
+
+  <p>
+    La capella fa olor de cera, sal i pedra humida.
+    <br>
+    A fora, el poble encara sembla un poble: portes mig obertes, passes conegudes, veus que discuteixen coses petites.
+  </p>
+
+  <p>
+    El capellà repassa el llibre de noms amb els dits.
+    <br>
+    Quan la campana petita es mou sense so, ell no s’espanta.
+    <br>
+    Això és el que més m’espanta a mi.
+  </p>
+
+  <div class="choices">
+    [[M’acosto a ell.->The Bell Without Sound]]
+  </div>
+</div>
+
+
+:: The Bell Without Sound [Chapel] {"position":"1250,650","size":"100,100"}
+<<set $bg = "images/bell-without-sound.png">>
+
+<div class="scene-box">
+  <h1>La campana sense so</h1>
+
+  <p>
+    La corda penja quieta, però la campana es mou.
+    <br>
+    No sona. Només fa que les espelmes s’inclinin totes cap a la porta, com si una ventada hagués entrat sense aire.
+  </p>
+
+  <p>
+    El capellà em mira i per primera vegada li veig por als ulls.
+    <br>
+    “No preguntis què és”, diu. “Encara no tenim temps per entendre-ho.”
+  </p>
+
+  <p>
+    Llavors posa les mans sobre l’altar.
+    <br>
+    La llum no baixa del cel. Surt de les esquerdes de la pedra, cansada i daurada, com una pregària molt antiga.
+  </p>
+
+  <div class="choices">
+    [[Veure com alça la barrera.->The Barrier Is Raised]]
+  </div>
+</div>
+
+
+:: The Barrier Is Raised [Chapel] {"position":"1250,825","size":"100,100"}
+<<set $barrier_raised = true>>
+<<set $bg = "images/barrier-raised.png">>
+
+<div class="scene-box">
+  <h1>La barrera</h1>
+
+  <p>
+    La llum s’estén des de l’altar fins a les parets i després més enllà, cap als carrers.
+    <br>
+    No és una muralla. És més aviat una mà tremolosa intentant aguantar una porta oberta.
+  </p>
+
+  <p>
+    El capellà sua com si hagués pujat corrent tots els graons del far.
+    <br>
+    “La barrera aguantarà només si hi ha gent dins. Gent junta. Noms recordats. Mans que no es deixen anar.”
+  </p>
+
+  <p>
+    Em posa una llista a les mans.
+    <br>
+    “Vés. Avisa’ls. Però torna abans que la llum canviï.”
+  </p>
+
+  <div class="choices">
+    [[Surto a avisar el poble.->Sent to Warn the Town]]
+  </div>
+</div>
+
+
+:: Sent to Warn the Town [Chapel] {"position":"1250,1000","size":"100,100"}
+<<set $bg = "images/warn-the-town.png">>
+
+<div class="scene-box">
+  <h1>Cap persona sola</h1>
+
+  <p>
+    Surto de la capella amb la llista premuda contra el pit.
+    <br>
+    El poble ja no sona igual. Les veus arriben massa ràpid, massa lluny, com si els carrers s’haguessin allargat mentre jo era dins.
+  </p>
+
+  <p>
+    La primera ordre és senzilla:
+    <br>
+    cap a la capella, cap a la barrera, ningú sol.
+  </p>
+
+  <div class="choices">
+    [[Baixo pels carrers.->Friends Arguing]]
+  </div>
+</div>
+
+
+:: Friends Arguing [Chapel] {"position":"1250,1175","size":"100,100"}
+<<set $bg = "images/friends-arguing.png">>
+
+<div class="scene-box">
+  <h1>Els amics al carrer</h1>
+
+  <p>
+    Els trobo al mig del carrer, quatre amics que conec de tota la vida.
+    <br>
+    Un vol anar al port a buscar el pare. Una vol pujar cap al far. Dos volen tancar-se a casa fins que passi.
+  </p>
+
+  <p>
+    Tots criden perquè tots tenen por.
+    <br>
+    Si m’hi aturo, perdré temps. Si no m’hi aturo, potser es trencaran aquí mateix.
+  </p>
+
+  <div class="choices">
+    [[M’aturo i intento posar pau.->Make Peace]]
+    [[Els deixo enrere. He d’avisar més gent.->Leave Friends]]
+  </div>
+</div>
+
+
+:: Make Peace [Chapel] {"position":"1075,1350","size":"100,100"}
+<<set $friends_reconciled = true>>
+<<set $warned_friends = true>>
+<<set $time += 1>>
+<<set $bg = "images/make-peace.png">>
+
+<div class="scene-box">
+  <h1>Posar pau</h1>
+
+  <p>
+    Els faig callar dient els seus noms, un darrere l’altre.
+    <br>
+    No els dono respostes. No en tinc. Només repeteixo el que el capellà m’ha dit: cap a la barrera, ningú sol.
+  </p>
+
+  <p>
+    Triguen a escoltar-me.
+    <br>
+    Però al final es miren, s’agafen les mànigues i corren junts cap a la capella.
+  </p>
+
+  <p>
+    He perdut temps.
+    <br>
+    Però no els he deixat trencats al carrer.
+  </p>
+
+  <div class="choices">
+    <<if $time >= 3>>
+      [[Continuar.->TooLateDeadEnd]]
+    <<else>>
+      [[Continuar avisant.->Two Distant Warnings]]
+    <</if>>
+  </div>
+</div>
+
+
+:: Leave Friends [Chapel] {"position":"1425,1350","size":"100,100"}
+<<set $warned_friends = false>>
+<<set $bg = "images/leave-friends.png">>
+
+<div class="scene-box">
+  <h1>No m’hi aturo</h1>
+
+  <p>
+    Els crido l’ordre mentre passo:
+    <br>
+    “Cap a la capella! Ningú sol!”
+  </p>
+
+  <p>
+    No sé si m’escolten.
+    <br>
+    No miro enrere prou estona per saber-ho.
+  </p>
+
+  <p>
+    Guanyo temps.
+    <br>
+    Però els crits continuen darrere meu.
+  </p>
+
+  <div class="choices">
+    [[Continuar avisant.->Two Distant Warnings]]
+  </div>
+</div>
+
+
+:: Two Distant Warnings [Chapel] {"position":"1250,1525","size":"100,100"}
+<<set $bg = "images/two-distant-warnings.png">>
+
+<div class="scene-box">
+  <h1>Dos llocs llunyans</h1>
+
+  <p>
+    Al final del carrer algú em diu que encara hi ha gent al port.
+    <br>
+    Una altra veu diu que als jardins de sal no saben res de la barrera.
+  </p>
+
+  <p>
+    Són direccions contràries.
+    <br>
+    Puc avisar un lloc i tornar ràpid.
+    <br>
+    O intentar arribar a tots dos i acceptar que el camí em robarà temps.
+  </p>
+
+  <div class="choices">
+    [[Vaig al port.->Warn Harbour]]
+    [[Vaig als jardins de sal.->Warn Salt Gardens]]
+    [[Intento avisar-los tots dos.->Warn Both Places]]
+  </div>
+</div>
+
+
+:: Warn Harbour [Chapel] {"position":"950,1700","size":"100,100"}
+<<set $warned_harbour = true>>
+<<set $bg = "images/warn-harbour.png">>
+
+<div class="scene-box">
+  <h1>El port</h1>
+
+  <p>
+    Al port, les barques arriben malament o no arriben.
+    <br>
+    Crido fins que la gola em crema: cap a la capella, cap a les cordes, ningú sol.
+  </p>
+
+  <p>
+    Algunes persones m’escolten.
+    <br>
+    Altres miren la mar com si encara els degués algú.
+  </p>
+
+  <div class="choices">
+    [[Torno cap al centre.->Wounded Stranger]]
+  </div>
+</div>
+
+
+:: Warn Salt Gardens [Chapel] {"position":"1250,1700","size":"100,100"}
+<<set $warned_salt_gardens = true>>
+<<set $bg = "images/warn-salt-gardens.png">>
+
+<div class="scene-box">
+  <h1>Els jardins de sal</h1>
+
+  <p>
+    Els estanys de sal reflecteixen un cel que encara no existeix.
+    <br>
+    La gent d’allà mira l’aigua, no el camí, i alguns no entenen per què haurien de córrer.
+  </p>
+
+  <p>
+    Els aviso com puc.
+    <br>
+    Quan finalment es mouen cap al poble, veig que les seves ombres no sempre els segueixen bé.
+  </p>
+
+  <div class="choices">
+    [[Torno cap al centre.->Wounded Stranger]]
+  </div>
+</div>
+
+
+:: Warn Both Places [Chapel] {"position":"1550,1700","size":"100,100"}
+<<set $warned_harbour = true>>
+<<set $warned_salt_gardens = true>>
+<<set $time += 1>>
+<<set $bg = "images/warn-both-places.png">>
+
+<div class="scene-box">
+  <h1>Intentar arribar a tot</h1>
+
+  <p>
+    Corro primer cap al port i després cap als jardins de sal, o potser al revés.
+    <br>
+    Després només recordo fanals, fang, escuma, sal i la llista arrugada a la mà.
+  </p>
+
+  <p>
+    Avisa’ls tots.
+    <br>
+    Això em repeteixo.
+    <br>
+    Avisa’ls tots, encara que cada carrer sembli més llarg que abans.
+  </p>
+
+  <p>
+    Quan torno cap al centre, ja sé que he perdut temps.
+  </p>
+
+  <div class="choices">
+    <<if $time >= 3>>
+      [[Continuar.->TooLateDeadEnd]]
+    <<else>>
+      [[Torno cap al centre.->Wounded Stranger]]
+    <</if>>
+  </div>
+</div>
+
+
+:: Wounded Stranger [Chapel] {"position":"1250,1875","size":"100,100"}
+<<set $bg = "images/wounded-stranger.png">>
+
+<div class="scene-box">
+  <h1>La persona ferida</h1>
+
+  <p>
+    La trobo prop d’una porta caiguda, amb sang al front i una mà contra la paret.
+    <br>
+    Coneix el camí de la capella. Però no crec que hi arribi sola.
+  </p>
+
+  <<if $friends_reconciled>>
+    <p>
+      Llavors apareixen dos dels amics que he aturat abans.
+      <br>
+      Em veuen, entenen la mirada i s’acosten a ajudar.
+    </p>
+  <</if>>
+
+  <p>
+    Puc acompanyar-la fins a la barrera.
+    <br>
+    O puc indicar-li la corda i continuar corrent.
+  </p>
+
+  <div class="choices">
+    [[L’ajudo a caminar fins a la barrera.->Help Wounded]]
+    [[Li indico el camí i continuo.->Send Wounded Ahead]]
+  </div>
+</div>
+
+
+:: Help Wounded [Chapel] {"position":"1075,2050","size":"100,100"}
+<<set $helped_wounded = true>>
+<<set $bg = "images/help-wounded.png">>
+
+<<if $friends_reconciled>>
+  <<set $time += 0>>
+<<else>>
+  <<set $time += 1>>
+<</if>>
+
+<div class="scene-box">
+  <h1>Acompanyar-la</h1>
+
+  <<if $friends_reconciled>>
+    <p>
+      No l’he de carregar jo sol.
+      <br>
+      Els amics que he reconciliat abans apareixen a temps i la sostenen entre tots.
+    </p>
+
+    <p>
+      Potser aturar-me abans no m’ha robat només temps.
+      <br>
+      Potser també m’ha retornat mans.
+    </p>
+  <<else>>
+    <p>
+      La sostinc pas a pas.
+      <br>
+      Cada carrer sembla més llarg amb el seu pes contra l’espatlla i la llum blava creixent darrere les cases.
+    </p>
+
+    <p>
+      Arribarem.
+      <br>
+      Però perdem temps.
+    </p>
+  <</if>>
+
+  <div class="choices">
+    <<if $time >= 3>>
+      [[Continuar.->TooLateDeadEnd]]
+    <<else>>
+      [[Torno cap a la barrera.->Return to Barrier]]
+    <</if>>
+  </div>
+</div>
+
+
+:: Send Wounded Ahead [Chapel] {"position":"1425,2050","size":"100,100"}
+<<set $sent_wounded_ahead = true>>
+<<set $bg = "images/send-wounded-ahead.png">>
+
+<div class="scene-box">
+  <h1>Indicar el camí</h1>
+
+  <p>
+    Li poso la mà sobre la corda més propera.
+    <br>
+    “Segueix-la. No la deixis. La capella és al final.”
+  </p>
+
+  <p>
+    Assenteix, però té els ulls massa oberts.
+    <br>
+    No sé si arribarà.
+    <br>
+    No tinc temps de saber-ho.
+  </p>
+
+  <div class="choices">
+    [[Torno cap a la barrera.->Return to Barrier]]
+  </div>
+</div>
+
+
+:: Return to Barrier [Chapel] {"position":"1250,2225","size":"100,100"}
+<<set $bg = "images/return-to-barrier.png">>
+
+<div class="scene-box">
+  <h1>Tornar</h1>
+
+  <p>
+    Corro cap a la capella amb la llista enganxada a la pell per la pluja i la suor.
+    <br>
+    Cada nom que he avisat pesa. Cada nom que no he avisat també.
+  </p>
+
+  <p>
+    La barrera brilla al final del carrer.
+    <br>
+    No és forta. No és segura.
+    <br>
+    Però encara és allà.
+  </p>
+
+  <div class="choices">
+    <<if $time >= 3>>
+      [[Arribo massa tard.->TooLateDeadEnd]]
+    <<else>>
+      [[Entro a la capella.->Chapel Shelter]]
+    <</if>>
+  </div>
+</div>
+
+
+:: Chapel Family Memory [Ending Chapel] {"position":"1500,2850","size":"100,100"}
+<<set $ending_type = "chapel_memory">>
+<<set $bg = "images/chapel-family-memory.png">>
+
+<div class="scene-box">
+  <h1>El que la capella recorda</h1>
+
+  <<if $time >= 3>>
+    <<goto "TooLateDeadEnd">>
+  <</if>>
+
+  <<if $friends_reconciled and $helped_wounded>>
+    <<set $family_memory = "Les mans que atures avui poden sostenir-te demà.">>
+    <<set $family_custom = "La família no deixa mai dues persones barallar-se sota una campana.">>
+    <<set $family_warning = "Una barrera no aguanta només amb pregàries.">>
+    <p>
+      Vaig perdre temps posant pau.
+      <br>
+      Però aquelles mateixes mans van ajudar a portar algú més fins a la barrera.
+    </p>
+  <<elseif $warned_harbour and $warned_salt_gardens>>
+    <<set $family_memory = "No es pot arribar a tot sense deixar-hi alguna cosa.">>
+    <<set $family_custom = "Quan hi ha tempesta, la família tria un sol camí i el fa bé.">>
+    <<set $family_warning = "Intentar avisar tothom pot fer-te arribar tard a casa.">>
+    <p>
+      Vaig intentar avisar tots els extrems del poble.
+      <br>
+      La barrera encara aguantava quan vaig tornar, però la llum ja tremolava massa.
+    </p>
+  <<else>>
+    <<set $family_memory = "Cap persona sola. Cap nom oblidat.">>
+    <<set $family_custom = "La família repeteix els noms dels veïns abans de tancar la porta.">>
+    <<set $family_warning = "Una porta segura no serveix de res si queda algú fora.">>
+    <p>
+      No vaig salvar tothom.
+      <br>
+      Però vaig portar l’ordre de la capella pels carrers: cap persona sola.
+    </p>
+  <</if>>
+
+  <p>
+    Des d’aleshores, a casa vostra es diu:
+    <br>
+    <em>“<<print $family_memory>>”</em>
+  </p>
+
+  <p>
+    Porta aquest record a la Sessió 0.
+  </p>
+
+  <div class="choices">
+    [[Tornar al menú de famílies->Main Menu]]
+  </div>
+</div>
+
+
+:: Separated Family Route [Family] {"position":"2350,300","size":"100,100"}
+<<set $route = "separated_family">>
+<<set $family = "La Família Separada">>
+<<set $time = 0>>
+<<set $search_count = 0>>
+<<set $searched_home = false>>
+<<set $searched_market = false>>
+<<set $searched_harbour = false>>
+<<set $found_mother = false>>
+<<set $found_sibling = false>>
+<<set $found_child = false>>
+<<set $family_found_count = 0>>
+<<set $followed_rumor = false>>
+<<set $reached_chapel = false>>
+<<set $bg = "images/separated-family-home.png">>
+
+<div class="scene-box">
+  <h1>La Família Separada</h1>
+
+  <p>
+    Quan arriba el primer crit, no som tots a casa.
+    <br>
+    La mare havia anat al mercat. El meu germà era al port. La petita havia sortit amb una veïna prop de la capella.
+  </p>
+
+  <p>
+    Llavors algú pica la porta amb tanta força que la fusta tremola.
+    <br>
+    No és encara el desastre.
+    <br>
+    És l’avís.
+  </p>
+
+  <div class="choices">
+    [[Obrir la porta.->Home Warning]]
+    [[Tornar al menú de famílies->Main Menu]]
+  </div>
+</div>
+
+
+:: Home Warning [Family] {"position":"2350,475","size":"100,100"}
+<<set $bg = "images/home-warning.png">>
+
+<div class="scene-box">
+  <h1>L’avís</h1>
+
+  <p>
+    A la porta hi ha algú de la capella, mullat, sense alè, amb els ulls massa blancs.
+    <br>
+    “Cap a la barrera”, diu. “Ara. Ningú sol.”
+  </p>
+
+  <p>
+    Jo miro darrere meu, cap a la casa mig buida.
+    <br>
+    No puc anar a la capella com si els meus ja hi fossin.
+  </p>
+
+  <div class="choices">
+    [[Preguntar què ha vist.->Chapel Helper Arrives]]
+  </div>
+</div>
+
+
+:: Chapel Helper Arrives [Family Shared] {"position":"2350,650","size":"100,100"}
+<<set $heard_about_barrier = true>>
+<<set $bg = "images/chapel-helper-arrives.png">>
+
+<div class="scene-box">
+  <h1>La barrera</h1>
+
+  <p>
+    M’explica el que pot entre respiracions trencades:
+    <br>
+    el capellà ha alçat una barrera a la capella, però cal arribar-hi abans que la llum canviï.
+  </p>
+
+  <p>
+    “No busquis massa”, em diu.
+    <br>
+    Però no sap quants noms em falten.
+  </p>
+
+  <div class="choices">
+    [[Començo a buscar els meus.->Choose Search]]
+  </div>
+</div>
+
+
+:: Choose Search [Family] {"position":"2350,825","size":"100,100"}
+<<set $bg = "images/choose-search.png">>
+
+<div class="scene-box">
+  <h1>On busco?</h1>
+
+  <p>
+    El poble s’ha tornat massa gran de cop.
+    <br>
+    Casa, mercat, port. Cada lloc pot guardar una resposta. Cada resposta pot arribar massa tard.
+  </p>
+
+  <div class="choices">
+    <<if !$searched_home>>
+      [[Busco a casa. Potser algú ha tornat.->Search Home]]
+    <</if>>
+
+    <<if !$searched_market>>
+      [[Vaig al Mercat de les Xarxes.->Search Market]]
+    <</if>>
+
+    <<if !$searched_harbour>>
+      [[Vaig al port.->Search Harbour]]
+    <</if>>
+
+    [[Vaig a la capella amb qui ja he trobat.->Chapel Shelter]]
+  </div>
+</div>
+
+
+:: Search Home [Family] {"position":"2050,1000","size":"100,100"}
+<<if $search_count > 0>>
+  <<set $time += 1>>
+<</if>>
+<<set $search_count += 1>>
+<<set $searched_home = true>>
+<<set $bg = "images/search-home.png">>
+
+<div class="scene-box">
+  <h1>Casa</h1>
+
+  <<if $time >= 3>>
+    <<goto "TooLateDeadEnd">>
+  <</if>>
+
+  <p>
+    Torno a casa esperant sentir una veu coneguda.
+    <br>
+    Només hi ha la porta oberta, una tassa trencada i el foc gairebé apagat.
+  </p>
+
+  <p>
+    Llavors trobo el mocador de la petita a terra, moll de pluja.
+    <br>
+    Al darrere, una veïna crida que l’ha vista córrer cap a la capella.
+  </p>
+
+  <<if !$found_child>>
+    <<set $found_child = true>>
+    <<set $family_found_count += 1>>
+  <</if>>
+
+  <p>
+    No la tinc a les mans.
+    <br>
+    Però sé on ha anat.
+  </p>
+
+  <div class="choices">
+    [[Decidir què fer ara.->Family Search Decision]]
+  </div>
+</div>
+
+
+:: Search Market [Family] {"position":"2350,1000","size":"100,100"}
+<<if $search_count > 0>>
+  <<set $time += 1>>
+<</if>>
+<<set $search_count += 1>>
+<<set $searched_market = true>>
+<<set $bg = "images/search-market.png">>
+
+<div class="scene-box">
+  <h1>El mercat</h1>
+
+  <<if $time >= 3>>
+    <<goto "TooLateDeadEnd">>
+  <</if>>
+
+  <p>
+    El Mercat de les Xarxes és ple de parades mig tancades, cistells tombats i gent que crida noms.
+    <br>
+    Crido el de la mare fins que algú m’agafa pel braç.
+  </p>
+
+  <p>
+    La trobo sota el tendal d’una peixateria, ajudant una dona gran a aixecar-se.
+    <br>
+    Quan em veu, no pregunta res. Només diu: “Qui falta?”
+  </p>
+
+  <<if !$found_mother>>
+    <<set $found_mother = true>>
+    <<set $family_found_count += 1>>
+  <</if>>
+
+  <div class="choices">
+    [[Decidir què fer ara.->Family Search Decision]]
+  </div>
+</div>
+
+
+:: Search Harbour [Family] {"position":"2650,1000","size":"100,100"}
+<<if $search_count > 0>>
+  <<set $time += 1>>
+<</if>>
+<<set $search_count += 1>>
+<<set $searched_harbour = true>>
+<<set $bg = "images/search-harbour.png">>
+
+<div class="scene-box">
+  <h1>El port</h1>
+
+  <<if $time >= 3>>
+    <<goto "TooLateDeadEnd">>
+  <</if>>
+
+  <p>
+    El port no és un lloc. És una ferida oberta.
+    <br>
+    Barques de costat, cordes trencades, gent molla fins als ossos, i la mar empenyent com si volgués entrar als carrers.
+  </p>
+
+  <p>
+    Trobo el meu germà ajudant a lligar una barca que no para de colpejar el moll.
+    <br>
+    Té sang a la galta, però quan em veu salta a terra.
+  </p>
+
+  <<if !$found_sibling>>
+    <<set $found_sibling = true>>
+    <<set $family_found_count += 1>>
+  <</if>>
+
+  <div class="choices">
+    [[Decidir què fer ara.->Family Search Decision]]
+  </div>
+</div>
+
+
+:: Family Search Decision [Family] {"position":"2350,1175","size":"100,100"}
+<<set $bg = "images/family-search-decision.png">>
+
+<div class="scene-box">
+  <h1>Comptar els noms</h1>
+
+  <p>
+    Compto els noms que tinc.
+    <br>
+    Compto els que falten.
+    <br>
+    El problema és que el poble no espera mentre jo compto.
+  </p>
+
+  <p>
+    He trobat <<print $family_found_count>> de 3.
+    <br>
+    El temps perdut pesa: <<print $time>>.
+  </p>
+
+  <div class="choices">
+    <<if $time >= 3>>
+      [[Ja és massa tard.->TooLateDeadEnd]]
+    <<else>>
+      <<if $family_found_count >= 3>>
+        [[Anem tots cap a la capella.->Chapel Shelter]]
+      <<else>>
+        <<if !($searched_home and $searched_market and $searched_harbour)>>
+          [[Continuo buscant.->Choose Search]]
+        <</if>>
+
+        [[Vaig a la capella amb qui he trobat.->Chapel Shelter]]
+
+        <<link "Segueixo un rumor incert, encara que em retardi.">>
+          <<set $followed_rumor = true>>
+          <<set $time += 1>>
+          <<if $time >= 3>>
+            <<goto "TooLateDeadEnd">>
+          <<else>>
+            <<goto "Follow Rumor">>
+          <</if>>
+        <</link>>
+      <</if>>
+    <</if>>
+  </div>
+</div>
+
+
+:: Follow Rumor [Family] {"position":"2650,1375","size":"100,100"}
+<<set $bg = "images/follow-rumor.png">>
+
+<div class="scene-box">
+  <h1>El rumor</h1>
+
+  <p>
+    Segueixo una veu que diu haver vist algú dels meus.
+    <br>
+    Després una altra veu diu que no, que era algú semblant. Després una tercera apunta cap a un carrer que ja no sembla al mateix lloc.
+  </p>
+
+  <p>
+    Quan m’adono que he seguit la por i no una pista, ja he perdut massa carrer sota els peus.
+  </p>
+
+  <div class="choices">
+    <<if $time >= 3>>
+      [[Continuar.->TooLateDeadEnd]]
+    <<else>>
+      [[Tornar a decidir.->Family Search Decision]]
+    <</if>>
+  </div>
+</div>
+
+
+:: Separated Family Memory [Ending Family] {"position":"2175,2850","size":"100,100"}
+<<set $ending_type = "separated_family_memory">>
+<<set $bg = "images/separated-family-memory.png">>
+
+<div class="scene-box">
+  <h1>El que la família recorda</h1>
+
+  <<if $family_found_count >= 3>>
+    <<set $family_memory = "Una casa no és un lloc; són els noms que hi tornen.">>
+    <<set $family_custom = "Abans de tancar la porta, la família compta tres noms en veu alta.">>
+    <<set $family_warning = "No busquis una ombra quan ja tens una mà viva.">>
+    <p>
+      Vam arribar junts.
+      <br>
+      No sencers. No tranquils. Però junts.
+    </p>
+  <<elseif $family_found_count >= 1>>
+    <<set $family_memory = "No sempre pots reunir tothom abans que la nit decideixi.">>
+    <<set $family_custom = "La família deixa sempre un fanal encès a la finestra quan algú falta.">>
+    <<set $family_warning = "Cada lloc que busques et roba un altre lloc.">>
+    <p>
+      Vam arribar amb noms trobats i noms pendents.
+      <br>
+      La capella era plena, però jo encara mirava la porta.
+    </p>
+  <<else>>
+    <<set $family_memory = "Arribar sol també és una mena de ferida.">>
+    <<set $family_custom = "La família no diu mai 'ja vindran' sense anar a mirar.">>
+    <<set $family_warning = "Una barrera salva el cos, no sempre la culpa.">>
+    <p>
+      Vaig arribar.
+      <br>
+      Però el verb arribar no sempre vol dir salvar-se.
+    </p>
+  <</if>>
+
+  <p>
+    Des d’aleshores, a casa vostra es diu:
+    <br>
+    <em>“<<print $family_memory>>”</em>
+  </p>
+
+  <p>
+    Porta aquest record a la Sessió 0.
+  </p>
+
+  <div class="choices">
+    [[Tornar al menú de famílies->Main Menu]]
+  </div>
+</div>
+
+
+:: StoryStylesheet [stylesheet Utility] {"position":"1050,-125","size":"100,100"}
 html,
 body {
   margin: 0;
