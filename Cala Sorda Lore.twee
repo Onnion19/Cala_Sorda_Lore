@@ -101,6 +101,48 @@ Cala Sorda Lore
 </div>
 
 
+:: Barrier Without Hands [Chapel Ending] {"position":"1775,1450","size":"100,100"}
+<<set $dead_end = true>>
+<<set $ending_type = "barrier_without_hands">>
+<<set $bg = "images/barrier-without-hands.png">>
+
+<div class="scene-box">
+  <h1>Una barrera sense mans</h1>
+
+  <p>
+    Arribo abans que el cel acabi d’obrir-se.
+    <br>
+    Però arribar aviat no és el mateix que arribar amb prou gent.
+  </p>
+
+  <p>
+    La capella respira com una persona ferida.
+    <br>
+    Hi ha espelmes, hi ha pregàries, hi ha el capellà amb les mans tremolant.
+    <br>
+    Però falten veus. Falten braços. Falten noms cridats a temps.
+  </p>
+
+  <p>
+    La llum aguanta un instant.
+    <br>
+    Després s’aprima fins que sembla un fil.
+  </p>
+
+  <p>
+    Entenc massa tard el que volia dir.
+    <br>
+    Una barrera no es manté només amb fe.
+    <br>
+    També cal gent que l’hagi pogut sostenir.
+  </p>
+
+  <div class="choices">
+    [[Tornar al menú de famílies->Main Menu]]
+  </div>
+</div>
+
+
 :: Chapel Family Memory [Ending Chapel] {"position":"1500,2850","size":"100,100"}
 <<set $ending_type = "chapel_memory">>
 <<set $bg = "images/chapel-family-memory.png">>
@@ -221,6 +263,7 @@ Cala Sorda Lore
 <<set $helped_wounded = false>>
 <<set $sent_wounded_ahead = false>>
 <<set $reached_chapel = false>>
+<<set $barrier_support = 0>>
 <<set $bg = "images/chapel-ordinary-morning.png">>
 
 <div class="scene-box">
@@ -1203,9 +1246,25 @@ if (bg) {
     Però encara és allà.
   </p>
 
+  <<set $barrier_support = 0>>
+  <<if $friends_reconciled>>
+    <<set $barrier_support += 1>>
+  <</if>>
+  <<if $warned_harbour>>
+    <<set $barrier_support += 1>>
+  <</if>>
+  <<if $warned_salt_gardens>>
+    <<set $barrier_support += 1>>
+  <</if>>
+  <<if $helped_wounded>>
+    <<set $barrier_support += 1>>
+  <</if>>
+
   <div class="choices">
     <<if $time >= 3>>
       [[Arribo massa tard.->TooLateDeadEnd]]
+    <<elseif $barrier_support < 2>>
+      [[Entro massa sol.->Barrier Without Hands]]
     <<else>>
       [[Entro a la capella.->Chapel Shelter]]
     <</if>>
@@ -2126,6 +2185,7 @@ if (bg) {
 
 :: Warn Harbour [Chapel] {"position":"950,1700","size":"100,100"}
 <<set $warned_harbour = true>>
+<<set $time += 1>>
 <<set $bg = "images/warn-harbour.png">>
 
 <div class="scene-box">
@@ -2151,6 +2211,7 @@ if (bg) {
 
 :: Warn Salt Gardens [Chapel] {"position":"1250,1700","size":"100,100"}
 <<set $warned_salt_gardens = true>>
+<<set $time += 1>>
 <<set $bg = "images/warn-salt-gardens.png">>
 
 <div class="scene-box">
