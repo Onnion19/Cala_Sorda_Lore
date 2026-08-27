@@ -1058,11 +1058,22 @@ Cala Sorda Lore
 <div class="scene-box">
   <h1>Cala Sorda Lore</h1>
 
-  <p>
-    Tria una memòria familiar de la nit en què el mar va oblidar la lluna.
-    <br>
-    Cada ruta explica un tros diferent del mateix desastre.
-  </p>
+<p>
+  Aquest relat recrea un dels esdeveniments més importants de la història recent de Cala Sorda,
+  una nit que va marcar el poble i les famílies que hi vivien per generacions.
+</p>
+
+<p>
+  El que viuràs aquí pertany al passat, però les seves conseqüències encara formen part del present.<br>
+  Les decisions, records i històries que descobreixis poden servir-te per entendre millor Cala Sorda
+  i com a inspiració per construir el passat del teu personatge.
+</p>
+
+<p>
+  Tria una memòria familiar de la nit en què el mar va oblidar la lluna.
+  <br>
+  Cada ruta explica un fragment diferent del mateix desastre.
+</p>
 
   <div class="choices">
     [[La Família del Port->Fisherman Route]]
