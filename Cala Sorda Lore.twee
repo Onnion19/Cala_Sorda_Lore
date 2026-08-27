@@ -1382,9 +1382,7 @@ if (bg) {
 
 
 :: Search Harbour [Family] {"position":"2650,1000","size":"100,100"}
-<<if $search_count > 0>>
-  <<set $time += 1>>
-<</if>>
+<<set $time += 1>>
 <<set $search_count += 1>>
 <<set $searched_harbour = true>>
 <<set $bg = "images/search-harbour.png">>
@@ -1420,9 +1418,7 @@ if (bg) {
 
 
 :: Search Home [Family] {"position":"2050,1000","size":"100,100"}
-<<if $search_count > 0>>
-  <<set $time += 1>>
-<</if>>
+<<set $time += 1>>
 <<set $search_count += 1>>
 <<set $searched_home = true>>
 <<set $bg = "images/search-home.png">>
@@ -1464,9 +1460,7 @@ if (bg) {
 
 
 :: Search Market [Family] {"position":"2350,1000","size":"100,100"}
-<<if $search_count > 0>>
-  <<set $time += 1>>
-<</if>>
+<<set $time += 1>>
 <<set $search_count += 1>>
 <<set $searched_market = true>>
 <<set $bg = "images/search-market.png">>
