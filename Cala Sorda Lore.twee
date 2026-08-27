@@ -22,7 +22,7 @@ Cala Sorda Lore
 
 :: Arrive at Lighthouse [Shared Lighthouse] {"position":"225,1550","size":"100,100"}
 <<set $arrived_at_lighthouse = true>>
-<<set $bg = "images/arrive-at-lighthouse.png">>
+<<set $bg = "images/arrive-at-lighthouse.webp">>
 
 <div class="scene-box">
   <h1>Als peus del far</h1>
@@ -37,14 +37,10 @@ Cala Sorda Lore
     El far no il·lumina el mar.
     <br>
     La llanterna és fosca, però les pedres vibren sota la mà, com si a dins hi hagués un so que no puc sentir.
-  </p>
-
-  <p>
+<br>
     La porta és oberta.
     <br>
     A dalt, la cambra de la llum espera.
-    <br>
-    A baix, la base de pedra sembla més antiga que el mateix poble.
   </p>
 
   <div class="choices">
@@ -55,7 +51,7 @@ Cala Sorda Lore
 
 :: ArriveAtPort [Fisherman Shared] {"position":"400,1175","size":"100,100"}
 <<set $arrived_at_port = true>>
-<<set $bg = "images/arrive-at-port.png">>
+<<set $bg = "images/arrive-at-port.webp">>
 
 <div class="scene-box">
   <h1>El port</h1>
@@ -77,7 +73,7 @@ Cala Sorda Lore
       <p>
         Arribem al port sense entendre com.
         <br>
-        La barca rasca pedra, la marea empeny malament i el moll és ple de veus trencades.
+        La barca rasca pedra, la marea empeny malament i el moll és ple de esglais..
       </p>
     <</if>>
   <<else>>
@@ -89,9 +85,9 @@ Cala Sorda Lore
   <</if>>
 
   <p>
-    Des del centre del poble arriben veus humanes i fanals que es mouen en fila.
+    Des del centre del poble arriben veus i fanals que es mouen en fila.
     <br>
-    Al nord, el far continua dret sobre el penya-segat, massa fosc i massa quiet.
+    Al nord, el far continua dret sobre el penya-segat, segueix sense fer llum.
   </p>
 
   <div class="choices">
@@ -104,7 +100,7 @@ Cala Sorda Lore
 :: Barrier Without Hands [Chapel Ending] {"position":"1775,1450","size":"100,100"}
 <<set $dead_end = true>>
 <<set $ending_type = "barrier_without_hands">>
-<<set $bg = "images/barrier-without-hands.png">>
+<<set $bg = "images/barrier-without-hands.webp">>
 
 <div class="scene-box">
   <h1>Una barrera sense mans</h1>
@@ -145,7 +141,7 @@ Cala Sorda Lore
 
 :: Chapel Family Memory [Ending Chapel] {"position":"1500,2850","size":"100,100"}
 <<set $ending_type = "chapel_memory">>
-<<set $bg = "images/chapel-family-memory.png">>
+<<set $bg = "images/chapel-family-memory.webp">>
 
 <div class="scene-box">
   <h1>El que la capella recorda</h1>
@@ -201,7 +197,7 @@ Cala Sorda Lore
 
 :: Chapel Helper Arrives [Family Shared] {"position":"2350,650","size":"100,100"}
 <<set $heard_about_barrier = true>>
-<<set $bg = "images/chapel-helper-arrives.png">>
+<<set $bg = "images/chapel-helper-arrives.webp">>
 
 <div class="scene-box">
   <h1>La barrera</h1>
@@ -210,12 +206,8 @@ Cala Sorda Lore
     M’explica el que pot entre respiracions trencades:
     <br>
     el capellà ha alçat una barrera a la capella, però cal arribar-hi abans que la llum canviï.
-  </p>
-
-  <p>
-    “No busquis massa”, em diu.
-    <br>
-    Però no sap quants noms em falten.
+<br>
+    “No busquis massa o serà massa tard”, em diu.
   </p>
 
   <div class="choices">
@@ -225,7 +217,7 @@ Cala Sorda Lore
 
 
 :: Chapel Ordinary Morning [Chapel] {"position":"1250,475","size":"100,100"}
-<<set $bg = "images/chapel-ordinary-morning.png">>
+<<set $bg = "images/chapel-ordinary-morning.webp">>
 
 <div class="scene-box">
   <h1>La capella abans del crit</h1>
@@ -264,7 +256,7 @@ Cala Sorda Lore
 <<set $sent_wounded_ahead = false>>
 <<set $reached_chapel = false>>
 <<set $barrier_support = 0>>
-<<set $bg = "images/chapel-ordinary-morning.png">>
+<<set $bg = "images/chapel-ordinary-morning.webp">>
 
 <div class="scene-box">
   <h1>L’Ajudant de la Capella</h1>
@@ -293,7 +285,7 @@ Cala Sorda Lore
   <<goto "TooLateDeadEnd">>
 <</if>>
 <<set $reached_chapel = true>>
-<<set $bg = "images/chapel-shelter.png">>
+<<set $bg = "images/chapel-shelter.webp">>
 
 <div class="scene-box">
   <h1>La capella</h1>
@@ -302,12 +294,10 @@ Cala Sorda Lore
     La capella és petita per a tanta por.
     <br>
     Hi ha gent asseguda a terra, gent dreta contra les parets, gent molla fins als ossos. Les espelmes tremolen, però continuen enceses.
-  </p>
-
-  <p>
+<br>
     Ningú sap què passa.
     <br>
-    Uns diuen tempesta. Altres, càstig. Altres no diuen res, perquè han vist massa coses.
+    Uns diuen tempesta. Altres, càstig, i alguns diuen que és tot un malson.
   </p>
 
   <<if $route is "harbour_family">>
@@ -315,7 +305,7 @@ Cala Sorda Lore
       <p>
         Quan dic el nom d’en Tonel, ell aixeca una mà tremolosa.
         <br>
-        I per primera vegada des que la nit ha començat, puc respirar.
+        I per primera vegada des que la nit ha començat, puc respirar més tranquiil..
       </p>
     <<elseif $left_tonel>>
       <p>
@@ -344,7 +334,7 @@ Cala Sorda Lore
     <p>
       Repasso els noms dels meus.
       <br>
-      Els que he trobat. Els que no. Els que encara espero sentir a la porta.
+      Els que he trobat. Els que no. Els que encara espero sentir arribar per la porta.
     </p>
   <</if>>
 
@@ -361,7 +351,7 @@ Cala Sorda Lore
 
 
 :: Choose Search [Family] {"position":"2350,825","size":"100,100"}
-<<set $bg = "images/choose-search.png">>
+<<set $bg = "images/choose-search.webp">>
 
 <div class="scene-box">
   <h1>On busco?</h1>
@@ -393,51 +383,35 @@ Cala Sorda Lore
 :: Coming back late [Fisherman] {"position":"150,475","size":"100,100"}
 <<set $route = "harbour_family">>
 <<set $family = "La Família del Port">>
-<<set $bg = "images/harbour-family-returning-home.png">>
+<<set $bg = "images/harbour-family-returning-home.webp">>
 
 <div class="scene-box">
   <h1>El retorn</h1>
 
   <p>
-    El dia s’ha allargat més del compte.
 	<br>
-    Tornem amb les mans fredes, la roba humida i l’olor de sal enganxada a la pell.
-    La barca avança feixuga, carregada amb xarxes mig plenes i silencis cansats.
+    Tornem més tard del compte amb les mans buides, avui no ha set un bon dia pels pescadors. 
+    <br>
+    La barca avança feixuga, carregada amb xarxes buides i els ànims baixos.
 	<br>
     Ningú parla gaire.
 	<br>
-    Només se sent el cruixit de la fusta, el cop suau de l’aigua contra el buc i,
-    de tant en tant, una veu baixa recordant que ja hauríem d’haver arribat.
+    Només se sent el cruixit de la fusta, i el zig zagueix de l'aigua contra la barca.
   </p>
 
   <p>
-    Davant nostre, més enllà de la foscor que va creixent, hi ha la costa de casa.
-    El port. Les primeres teulades. El camí cap al mercat. La llum del vell far,
-    al cap del nord, que sempre ens ha marcat el retorn.
+    Davant nostre, més enllà de la foscor que va creixent, hi ha Cala Sorda.
+    <br>
+    El port. Les primeres teulades. El camí cap al merca, i com sempre, tLa llum del vell far, que sempre ens ha guiat el retorn.
   </p>
 
   <p>
     Però aquesta nit, la llum no crema com sempre.<br>
-    Primer és blanca.<br>
-    Després verda.<br>
-    Després blava. <br>
-
-    Després pren un color estrany, profund, com si el mar l’hagués encès des de sota.
-  </p>
-
-  <p>
     Durant uns instants ningú diu res. <br>
     Miro la costa. Miro el far. Miro l’aigua.
   </p>
 
-  <p>
-    El far encara sembla assenyalar el camí cap a casa. Però alguna cosa dins meu
-    es tensa. No sé explicar-ho. No sé si és la llum, el color del mar o el silenci
-    de la meva família.
-  </p>
-
-
-  <div class="choices">
+<div class="choices">
     [[Segueixo la llum del far. Sempre ens ha portat a casa.->The light dies]]
     [[Confio en l’instint. La llum és estranya, però conec el mar.->Follow instinct]]
   </div>
@@ -445,7 +419,7 @@ Cala Sorda Lore
 
 
 :: Family Search Decision [Family] {"position":"2350,1175","size":"100,100"}
-<<set $bg = "images/family-search-decision.png">>
+<<set $bg = "images/family-search-decision.webp">>
 
 <div class="scene-box">
   <h1>Comptar els noms</h1>
@@ -511,7 +485,7 @@ Cala Sorda Lore
 <<set $climbed_top = false>>
 <<set $stayed_at_base = false>>
 <<set $reached_chapel = false>>
-<<set $bg = "images/fisherman-family-morning.png">>
+<<set $bg = "images/fisherman-family-morning.webp">>
 
 <div class="scene-box">
   <h1>La Família del Port</h1>
@@ -523,12 +497,8 @@ Cala Sorda Lore
   </p>
 
   <p>
-    Vivim del que la barca porta i del que el temps permet: xarxes, mans fredes,
-    cordes aspres, fusta molla, silenci abans de l’alba i tornades cansades quan
-    el sol ja baixa darrere els turons.
-  </p>
-
-  <p>
+    Vivim del que ens dona el mar, ens passem els dies pescant durant hores fins que creiem que hem fet suficient per guanyar-nos el pa.
+	<br>
     Aquell matí no semblava diferent de cap altre.
     <br>
     La mar era prou calmada. El cel era clar. El vell far reposava damunt del cap del nord, gris i quiet, com sempre.
@@ -544,7 +514,7 @@ Cala Sorda Lore
 
 
 :: Follow Rumor [Family] {"position":"2650,1375","size":"100,100"}
-<<set $bg = "images/follow-rumor.png">>
+<<set $bg = "images/follow-rumor.webp">>
 
 <div class="scene-box">
   <h1>El rumor</h1>
@@ -573,7 +543,7 @@ Cala Sorda Lore
 <<set $route = "harbour_family">>
 <<set $family = "La Família del Port">>
 <<set $trusted_instinct = true>>
-<<set $bg = "images/follow-instinct.png">>
+<<set $bg = "images/follow-instinct.webp">>
 
 <div class="scene-box">
   <h1>La marea desigual</h1>
@@ -581,33 +551,24 @@ Cala Sorda Lore
   <p>
     No seguim el far.
     <br>
-    Girem la proa cap on hauria de ser la costa, no cap a aquella llum estranya que canvia de color. <br>
+    Girem la proa cap on hauria de ser la costa, no cap a aquella llum estranya
+    <br>
     Al principi em sembla la decisió correcta.
     <br>
     Coneixem aquesta aigua. Coneixem la forma que té Cala Sorda quan la nit encara no l’ha engolit del tot.
-    <br> <br>
+    <br>
     Però la mar no respon com hauria.
     <br>
-    Una onada ens empeny cap a terra. La següent ens estira enrere. La barca gira mig pam sense que ningú mogui el timó.
+    Una onada ens empeny cap a terra. La següent ens estira enrere. La barca gira mig pam sense que ningú sapiga com reaccionar.
   </p>
 
   <p>
-    El meu pare crida que mantinguem la línia.
-    <br>
-    La meva mare diu que baixem pes.
+    El meu pare crida que mantinguem la calma..
     <br>
     En Tonel riu nerviós i diu que, si arribem vius, no tornarà a queixar-se mai d’un dia avorrit.
-  </p>
-
-  <p>
-    Llavors la barca es decanta de cop.
-    <br>
-    Les xarxes rellisquen. Una caixa s’obre. Algú crida.
-    <br>
-    Jo m’agafo a la fusta amb les ungles.
-  </p>
-
-  <p>
+<br>
+    Llavors la barca es decanta de cop.   Les xarxes rellisquen. Una caixa s’obre. Algú crida.
+<br>
     I abans que pugui entendre què ha passat, sento el cop d’un cos contra l’aigua.
   </p>
 
@@ -618,7 +579,7 @@ Cala Sorda Lore
 
 
 :: Friends Arguing [Chapel] {"position":"1250,1175","size":"100,100"}
-<<set $bg = "images/friends-arguing.png">>
+<<set $bg = "images/friends-arguing.webp">>
 
 <div class="scene-box">
   <h1>Els amics al carrer</h1>
@@ -644,7 +605,7 @@ Cala Sorda Lore
 
 :: Harbour Family Memory [Ending Fisherman] {"position":"825,2625","size":"100,100"}
 <<set $ending_type = "harbour_family_memory">>
-<<set $bg = "images/harbour-family-memory.png">>
+<<set $bg = "images/fisherman-family-morning.webp">>
 
 <div class="scene-box">
   <h1>El que la família recorda</h1>
@@ -730,7 +691,7 @@ Cala Sorda Lore
 :: Help Tonel [Fisherman] {"position":"250,1000","size":"100,100"}
 <<set $helped_tonel = true>>
 <<set $time += 1>>
-<<set $bg = "images/help-tonel.png">>
+<<set $bg = "images/help-tonel.webp">>
 
 <div class="scene-box">
   <h1>Ajudar en Tonel</h1>
@@ -739,9 +700,7 @@ Cala Sorda Lore
     No puc deixar-lo.
     <br>
     M’agafo a la corda de proa, m’inclino sobre el costat de la barca i crido el seu nom fins que la veu se’m trenca.
-  </p>
-
-  <p>
+<br>
     En Tonel apareix entre dues onades, pàl·lid, amb els ulls oberts de por.
     <br>
     Estiro el rem cap a ell. La meva mare m’agafa per la cintura. Algú crida que ens acostem massa a les roques.
@@ -771,7 +730,7 @@ Cala Sorda Lore
 
 :: Help Wounded [Chapel] {"position":"1075,2050","size":"100,100"}
 <<set $helped_wounded = true>>
-<<set $bg = "images/help-wounded.png">>
+<<set $bg = "images/help-wounded.webp">>
 
 <<if $friends_reconciled>>
   <<set $time += 0>>
@@ -819,7 +778,7 @@ Cala Sorda Lore
 
 
 :: Home Warning [Family] {"position":"2350,475","size":"100,100"}
-<<set $bg = "images/home-warning.png">>
+<<set $bg = "images/home-warning.webp">>
 
 <div class="scene-box">
   <h1>L’avís</h1>
@@ -827,13 +786,13 @@ Cala Sorda Lore
   <p>
     A la porta hi ha algú de la capella, mullat, sense alè, amb els ulls massa blancs.
     <br>
-    “Cap a la barrera”, diu. “Ara. Ningú sol.”
+    “Cap a la barrera”, diu. "Sobretot que ningú vagi sol"
   </p>
 
   <p>
     Jo miro darrere meu, cap a la casa mig buida.
     <br>
-    No puc anar a la capella com si els meus ja hi fossin.
+    No puc anar a la capella i abandonar la meva família
   </p>
 
   <div class="choices">
@@ -847,7 +806,7 @@ Cala Sorda Lore
 <<set $family = "La Família del Port">>
 <<set $left_tonel = true>>
 <<set $helped_tonel = false>>
-<<set $bg = "images/keep-moving.png">>
+<<set $bg = "images/keep-moving.webp">>
 
 <div class="scene-box">
   <h1>Seguir endavant</h1>
@@ -855,7 +814,7 @@ Cala Sorda Lore
   <p>
     No ens aturem.
     <br>
-    Ho decideixo jo, o ho decideix la por, o ho decideix la mar abans que cap de nosaltres pugui dir-ho en veu alta.
+    Ho decideixo jo, o ho decideix la por, però és la millor decisió si volem arribar sans i estalvis en aquesta estranya nit.
   </p>
 
   <p>
@@ -864,9 +823,7 @@ Cala Sorda Lore
     El veig una vegada més entre l’escuma, una mà oberta, la boca buscant aire.
     <br>
     Després la barca cau rere una onada i el perdo de vista.
-  </p>
-
-  <p>
+<br>
     El meu pare crida que m’agaﬁ al banc.
     <br>
     La meva mare no crida. Aquest silenci seu pesa més que qualsevol crit.
@@ -880,12 +837,6 @@ Cala Sorda Lore
     Arribem abans que altres barques, però el temps que hem guanyat no sembla una victòria.
   </p>
 
-  <p>
-    No miro enrere.
-    <br>
-    Si ho faig, sé que encara el veuré.
-  </p>
-
   <div class="choices">
     [[Arribem al port.->ArriveAtPort]]
   </div>
@@ -894,27 +845,19 @@ Cala Sorda Lore
 
 :: Leave Friends [Chapel] {"position":"1425,1350","size":"100,100"}
 <<set $warned_friends = false>>
-<<set $bg = "images/leave-friends.png">>
+<<set $bg = "images/leave-friends.webp">>
 
 <div class="scene-box">
   <h1>No m’hi aturo</h1>
 
   <p>
-    Els crido l’ordre mentre passo:
+    Els crido l’ordre mentre passo corrents:
     <br>
     “Cap a la capella! Ningú sol!”
-  </p>
-
-  <p>
+<br>
     No sé si m’escolten.
     <br>
     No miro enrere prou estona per saber-ho.
-  </p>
-
-  <p>
-    Guanyo temps.
-    <br>
-    Però els crits continuen darrere meu.
   </p>
 
   <div class="choices">
@@ -925,7 +868,7 @@ Cala Sorda Lore
 
 :: Lighthouse Danger [Shared Lighthouse Ending] {"position":"0,1550","size":"100,100"}
 <<set $lighthouse_rockslide = true>>
-<<set $bg = "images/lighthouse-rockslide.png">>
+<<set $bg = "images/lighthouse-rockslide.webp">>
 
 <div class="scene-box">
   <h1>La pedra cau</h1>
@@ -960,7 +903,7 @@ Cala Sorda Lore
 
 :: Lighthouse ending dead [Ending Fisherman Lighthouse] {"position":"25,1900","size":"100,100"}
 <<set $ending_type = "lighthouse_dead">>
-<<set $bg = "images/lighthouse-ending-dead.png">>
+<<set $bg = "images/lighthouse-ending-dead.webp">>
 
 <div class="scene-box">
   <<if $lighthouse_rockslide>>
@@ -972,9 +915,7 @@ Cala Sorda Lore
       Blau. Morat. Blanc.
       <br>
       Colors que no haurien de tocar la terra.
-    </p>
-
-    <p>
+<br>
       No sento el mar.
       <br>
       No sento el poble.
@@ -1000,20 +941,14 @@ Cala Sorda Lore
       Durant un instant crec que he triat bé.
       <br>
       Després el cel es trenca.
-    </p>
-
-    <p>
+<br>
       La llum no entra per la finestra.
       <br>
       Ho travessa tot.
       <br>
       Vidre, pedra, pell, pensament.
-    </p>
-
-    <p>
+<br>
       El capdamunt del far desapareix en una explosió blanca i violeta.
-      <br>
-      Jo desaparec amb ell.
     </p>
   <</if>>
 
@@ -1028,7 +963,7 @@ Cala Sorda Lore
 <<set $family_memory = "Algunes llums no miren cap al mar.">>
 <<set $family_custom = "Abans d’entrar en una torre, la família toca la pedra del terra.">>
 <<set $family_warning = "Quan el far crema estrany, queda’t sota el seu ull.">>
-<<set $bg = "images/lighthouse-ending-good.png">>
+<<set $bg = "images/lighthouse-ending-good.webp">>
 
 <div class="scene-box">
   <h1>Sota la llum</h1>
@@ -1118,7 +1053,7 @@ Cala Sorda Lore
 <<set $family_found_count = 0>>
 <<set $followed_rumor = false>>
 
-<<set $bg = "images/main-menu.png">>
+<<set $bg = "images/main-menu.webp">>
 
 <div class="scene-box">
   <h1>Cala Sorda Lore</h1>
@@ -1141,7 +1076,7 @@ Cala Sorda Lore
 <<set $friends_reconciled = true>>
 <<set $warned_friends = true>>
 <<set $time += 1>>
-<<set $bg = "images/make-peace.png">>
+<<set $bg = "images/make-peace.webp">>
 
 <div class="scene-box">
   <h1>Posar pau</h1>
@@ -1159,9 +1094,7 @@ Cala Sorda Lore
   </p>
 
   <p>
-    He perdut temps.
-    <br>
-    Però no els he deixat trencats al carrer.
+  Espero que no sigui massa tard per avisar a la resta del poble.
   </p>
 
   <div class="choices">
@@ -1187,7 +1120,7 @@ if (bg) {
 <<set $followed_lighthouse = true>>
 <<set $read_the_sea = true>>
 <<set $time += 1>>
-<<set $bg = "images/read-the-sea.png">>
+<<set $bg = "images/read-the-sea.webp">>
 
 <div class="scene-box">
   <h1>Navegar a les fosques</h1>
@@ -1207,13 +1140,11 @@ if (bg) {
   <p>
     Però res encaixa del tot.
     <br>
-    La costa sembla moure’s entre la boira. Cada correcció ens salva un pam i ens roba un instant.
-  </p>
-
-  <p>
+    La costa sembla moure’s entre la boira. 
+	<br>
     Finalment veiem fanalets petits entre les cases baixes del port.
     <br>
-    Arribem malament, massa de costat, però arribem.
+    Arribarem malament, massa de costat, però arribarem.
   </p>
 
   <div class="choices">
@@ -1227,7 +1158,7 @@ if (bg) {
 
 
 :: Return to Barrier [Chapel] {"position":"1250,2225","size":"100,100"}
-<<set $bg = "images/return-to-barrier.png">>
+<<set $bg = "images/return-to-barrier.webp">>
 
 <div class="scene-box">
   <h1>Tornar</h1>
@@ -1273,7 +1204,7 @@ if (bg) {
 
 
 :: Rope Line Help [Shared Common] {"position":"875,1550","size":"100,100"}
-<<set $bg = "images/rope-line-help.png">>
+<<set $bg = "images/rope-line-help.webp">>
 
 <div class="scene-box">
   <h1>La línia de corda</h1>
@@ -1281,13 +1212,13 @@ if (bg) {
   <p>
     M’aturo.
     <br>
-    No és una decisió gran. Només una mà sobre una corda, una porta que s’obre, una veu que diu noms en veu alta perquè ningú quedi enrere.
+	No sé si és la millor decisió, però si podem ajudar a que tothom arribi sa i estalvi val la pena.
   </p>
 
   <p>
     Ajudem a passar infants, gent gran i persones ferides d’una casa a l’altra.
     <br>
-    El poble sembla una xarxa mal feta, però encara aguanta.
+    El poble és una xarxa improvitzada que guia a les persones cap a un lloc segur.
   </p>
 
   <p>
@@ -1295,7 +1226,7 @@ if (bg) {
     <br>
     He ajudat.
     <br>
-    I he perdut temps.
+    I he perdut una mica de temps.
   </p>
 
   <div class="choices">
@@ -1304,7 +1235,7 @@ if (bg) {
 </div>
 
 
-:: Route Memory [Shared Common] {"position":"1500,2625","size":"100,100"}
+:: Route Memory [Shared Common] {"position":"1275,2525","size":"100,100"}
 <<if $route is "harbour_family">>
   <<goto "Harbour Family Memory">>
 <<elseif $route is "chapel_helper">>
@@ -1319,7 +1250,7 @@ if (bg) {
 :: Sea Ending Dead [Ending Fisherman Sea] {"position":"0,1025","size":"100,100"}
 <<set $dead_end = true>>
 <<set $ending_type = "sea_dead_end">>
-<<set $bg = "images/sea-dead-end.png">>
+<<set $bg = "images/sea-dead-end.webp">>
 
 <div class="scene-box">
   <h1>Quan el mar torna enrere</h1>
@@ -1329,14 +1260,6 @@ if (bg) {
     <br>
     Al principi només veig ombres damunt l’aigua. Després entenc que són persones.
     Alguns neden. Alguns s’aferren a fustes, xarxes o rems trencats. Altres encara són dins barques petites, totes arrossegades cap al mateix lloc.
-  </p>
-
-  <p>
-    Ningú sap com hem arribat aquí.
-    <br>
-    Ningú sap on és el port.
-    <br>
-    La costa sembla massa lluny i massa a prop alhora, com si el món hagués perdut la mida.
   </p>
 
   <p>
@@ -1351,28 +1274,14 @@ if (bg) {
     Durant un instant, és el més bonic que he vist mai.
     <br>
     I el més terrible.
-    <br>
-    Tothom calla. Fins i tot els que ploraven.
-  </p>
-
-  <p>
+<br>
     Després sentim les onades.
-    <br>
-    Però no venen del mar cap a la costa.
-    <br>
-    Venen de la costa cap a nosaltres.
   </p>
 
   <p>
     L’aigua s’aixeca enrere, com si tota la cala respirés al revés.
     <br>
     Les barques giren. Els cossos desapareixen. Algú crida un nom, però el so es trenca abans d’arribar enlloc.
-  </p>
-
-  <p>
-    L’últim que veig és Cala Sorda, llunyana i petita, sota aquell cel impossible.
-    <br>
-    Després el mar ens tanca al damunt.
   </p>
 
   <div class="choices">
@@ -1385,7 +1294,7 @@ if (bg) {
 <<set $time += 1>>
 <<set $search_count += 1>>
 <<set $searched_harbour = true>>
-<<set $bg = "images/search-harbour.png">>
+<<set $bg = "images/search-harbour.webp">>
 
 <div class="scene-box">
   <h1>El port</h1>
@@ -1421,7 +1330,7 @@ if (bg) {
 <<set $time += 1>>
 <<set $search_count += 1>>
 <<set $searched_home = true>>
-<<set $bg = "images/search-home.png">>
+<<set $bg = "images/search-home.webp">>
 
 <div class="scene-box">
   <h1>Casa</h1>
@@ -1463,7 +1372,7 @@ if (bg) {
 <<set $time += 1>>
 <<set $search_count += 1>>
 <<set $searched_market = true>>
-<<set $bg = "images/search-market.png">>
+<<set $bg = "images/search-market.webp">>
 
 <div class="scene-box">
   <h1>El mercat</h1>
@@ -1497,7 +1406,7 @@ if (bg) {
 
 :: Send Wounded Ahead [Chapel] {"position":"1425,2050","size":"100,100"}
 <<set $sent_wounded_ahead = true>>
-<<set $bg = "images/send-wounded-ahead.png">>
+<<set $bg = "images/send-wounded-ahead.webp">>
 
 <div class="scene-box">
   <h1>Indicar el camí</h1>
@@ -1523,7 +1432,7 @@ if (bg) {
 
 
 :: Sent to Warn the Town [Chapel] {"position":"1250,1000","size":"100,100"}
-<<set $bg = "images/warn-the-town.png">>
+<<set $bg = "images/warn-the-town.webp">>
 
 <div class="scene-box">
   <h1>Cap persona sola</h1>
@@ -1546,9 +1455,9 @@ if (bg) {
 </div>
 
 
-:: Separated Family Memory [Ending Family] {"position":"2175,2850","size":"100,100"}
+:: Separated Family Memory [Ending Family] {"position":"2200,2575","size":"100,100"}
 <<set $ending_type = "separated_family_memory">>
-<<set $bg = "images/separated-family-memory.png">>
+<<set $bg = "images/separated-family-memory.webp">>
 
 <div class="scene-box">
   <h1>El que la família recorda</h1>
@@ -1572,7 +1481,7 @@ if (bg) {
       La capella era plena, però jo encara mirava la porta.
     </p>
   <<else>>
-    <<set $family_memory = "Arribar sol també és una mena de ferida.">>
+    <<set $family_memory = "Sobreviure no sempre és salvar-se.">>
     <<set $family_custom = "La família no diu mai 'ja vindran' sense anar a mirar.">>
     <<set $family_warning = "Una barrera salva el cos, no sempre la culpa.">>
     <p>
@@ -1612,7 +1521,7 @@ if (bg) {
 <<set $family_found_count = 0>>
 <<set $followed_rumor = false>>
 <<set $reached_chapel = false>>
-<<set $bg = "images/separated-family-home.png">>
+<<set $bg = "images/separated-family-home.webp">>
 
 <div class="scene-box">
   <h1>La Família Separada</h1>
@@ -1639,7 +1548,7 @@ if (bg) {
 
 
 :: Start [Menu Audio] {"position":"1000,0","size":"100,100"}
-<<set $bg = "images/main-menu.png">>
+<<set $bg = "images/main-menu.webp">>
 
 <div class="scene-box">
   <h1>Cala Sorda Lore</h1>
@@ -1700,7 +1609,7 @@ if (bg) {
 
 :: The Barrier Is Raised [Chapel] {"position":"1250,825","size":"100,100"}
 <<set $barrier_raised = true>>
-<<set $bg = "images/barrier-raised.png">>
+<<set $bg = "images/barrier-raised.webp">>
 
 <div class="scene-box">
   <h1>La barrera</h1>
@@ -1730,7 +1639,7 @@ if (bg) {
 
 
 :: The Bell Without Sound [Chapel] {"position":"1250,650","size":"100,100"}
-<<set $bg = "images/bell-without-sound.png">>
+<<set $bg = "images/bell-without-sound.webp">>
 
 <div class="scene-box">
   <h1>La campana sense so</h1>
@@ -1761,7 +1670,7 @@ if (bg) {
 
 :: The Trembling Path [Shared Lighthouse] {"position":"175,1375","size":"100,100"}
 <<set $went_to_lighthouse_path = true>>
-<<set $bg = "images/trembling-path.png">>
+<<set $bg = "images/trembling-path.webp">>
 
 <div class="scene-box">
   <h1>El camí que tremola</h1>
@@ -1770,12 +1679,8 @@ if (bg) {
     Pugem cap al far.
     <br>
     Des de baix semblava una decisió sensata. Terreny alt. Pedra antiga. Un lloc des d’on entendre el que passa.
-  </p>
-
-  <p>
+	<br>
     Però el camí no és com el recordo.
-    <br>
-    De vegades sembla massa curt. De vegades massa llarg. Les pedres es mouen sota els peus com si la muntanya respirés.
   </p>
 
   <<if $route is "harbour_family" && $helped_tonel>>
@@ -1800,7 +1705,7 @@ if (bg) {
     <p>
       Pujo sense saber si avanço cap a un refugi o cap a una trampa.
       <br>
-      A sota, el poble queda cada vegada més lluny. A dalt, el far sembla esperar.
+      A sota, el poble queda cada vegada més lluny..
     </p>
 
     <div class="choices">
@@ -1817,7 +1722,7 @@ if (bg) {
 <<set $followed_lighthouse = true>>
 
 <div class="scene-stage">
-  <img class="scene-bg" src="images/lighthouse-light-disappears.png" alt="">
+  <img class="scene-bg" src="images/lighthouse-light-disappears.webp" alt="">
 
   <div class="fx-lighthouse-light"></div>
 
@@ -1826,11 +1731,9 @@ if (bg) {
 
     <p>
       Seguim el far.
-      <br><br>
+      <br>
       Al principi, ningú discuteix la decisió. És el que hem fet sempre.
-    </p>
-
-    <p>
+      <br>
       La proa gira cap a aquella llum estranya. El reflex verd i blau s’estira damunt l’aigua com un camí trencat.
       <br><br>
       I llavors, de cop, el far s’apaga.
@@ -1847,13 +1750,13 @@ if (bg) {
 :: TooLateDeadEnd [Ending Shared Common] {"position":"2825,2125","size":"100,100"}
 <<set $dead_end = true>>
 <<set $ending_type = "too_late">>
-<<set $bg = "images/too-late-dead-end.png">>
+<<set $bg = "images/too-late-dead-end.webp">>
 
 <div class="scene-box">
   <h1>Massa tard</h1>
 
   <p>
-    Entenc que hem trigat massa abans que ningú ho digui.
+    Entenc que hem trigat massa a arribar a un lloc segur..
     <br>
     No és una campana. No és un crit. No és una ordre.
     <br>
@@ -1863,12 +1766,10 @@ if (bg) {
   <p>
     El cel s’obre sobre el poble.
     <br>
-    Blau, morat i blanc. Bellíssim. Impossible.
+    Blau, morat i blanc, una imatge .
     <br>
-    Durant un instant, tots mirem amunt com si mirar-ho prou estona pogués explicar-ho.
-  </p>
-
-  <p>
+   El cel mai no havia estat tan viu com en l’instant que anunciava la seva mort
+<br>
     Després arriba la força.
     <br>
     Les portes cedeixen. Les cordes es trenquen. Les pedres tremolen sota els peus.
@@ -1897,13 +1798,7 @@ if (bg) {
       I en els que he trobat massa tard.
     </p>
   <</if>>
-
-  <p>
-    L’últim que penso és que hauríem d’haver corregut abans.
-    <br>
-    O haver deixat alguna cosa enrere.
-  </p>
-
+  
   <div class="choices">
     [[Aquest record es perd amb la nit.->Main Menu]]
   </div>
@@ -1911,7 +1806,7 @@ if (bg) {
 
 
 :: Top or Bottom [Fisherman Lighthouse] {"position":"225,1725","size":"100,100"}
-<<set $bg = "images/top-or-bottom.png">>
+<<set $bg = "images/top-or-bottom.webp">>
 
 <div class="scene-box">
   <h1>Dalt o baix</h1>
@@ -1926,14 +1821,8 @@ if (bg) {
     Des de dalt podria veure tota la cala.
     <br>
     Des de baix potser la pedra em protegirà.
-  </p>
-
-  <p>
-    Llavors arriba una llum per les finestres.
-    <br>
-    No ve del far.
-    <br>
-    Ve del cel.
+<br>
+	Mentre penso què fer arriben llampegs que il·luminen breument el far d'un color lilós
   </p>
 
   <div class="choices">
@@ -1952,7 +1841,7 @@ if (bg) {
 
 :: Town Center [Shared Common] {"position":"775,1375","size":"100,100"}
 <<set $went_to_town_center = true>>
-<<set $bg = "images/town-center-rope-line.png">>
+<<set $bg = "images/town-center-rope-line.webp">>
 
 <div class="scene-box">
   <h1>El centre del poble</h1>
@@ -1960,7 +1849,7 @@ if (bg) {
   <p>
     Quan arribo al centre, ja no sembla el centre de res.
     <br>
-    Els fanals tremolen. Les portes s’obren i es tanquen. Algú ha començat a lligar cordes entre finestres, pals i baranes, com si el poble intentés cosir-se abans d’esquinçar-se.
+    Els fanals tremolen. Les portes s’obren i es tanquen. Algú ha començat a lligar cordes entre finestres, pals i baranes, per guiar a les persones dins la foscor.
   </p>
 
   <<if $route is "harbour_family">>
@@ -1975,7 +1864,7 @@ if (bg) {
     <p>
       La veu del capellà encara em crema a l’orella:
       <br>
-      “Cap a la barrera. Ningú sol.”
+      “Cap a la barrera. Que ningu vagi sol.”
     </p>
   <</if>>
 
@@ -1983,7 +1872,7 @@ if (bg) {
     <p>
       Busco cares entre la gent.
       <br>
-      Cada crit em sembla un nom conegut.
+      Cada crit crec que és d'un familiar buscant ajuda..
     </p>
   <</if>>
 
@@ -2005,7 +1894,7 @@ if (bg) {
 
 
 :: Two Distant Warnings [Chapel] {"position":"1250,1525","size":"100,100"}
-<<set $bg = "images/two-distant-warnings.png">>
+<<set $bg = "images/two-distant-warnings.webp">>
 
 <div class="scene-box">
   <h1>Dos llocs llunyans</h1>
@@ -2037,7 +1926,7 @@ if (bg) {
 <<set $family = "La Família del Port">>
 <<set $trusted_instinct = true>>
 <<set $tonel_fell = true>>
-<<set $bg = "images/tonel-overboard.png">>
+<<set $bg = "images/tonel-overboard.webp">>
 
 <div class="scene-box">
   <h1>En Tonel</h1>
@@ -2045,17 +1934,7 @@ if (bg) {
   <p>
     En Tonel és a l’aigua.
     <br>
-    Durant un instant només veig braços, escuma i la seva cara blanca sota la claror malalta del cel.
-  </p>
-
-  <p>
-    La barca encara avança, però no sé si cap a terra o cap a les roques.
-    <br>
-    La costa és allà davant, fosca i propera. Massa propera.
-	<br>
-    La meva mare m’agafa pel braç.
-    <br>
-    El meu pare crida que no ens aturem, que si perdem la línia ens trencarem contra l’escull.
+    Durant un instant només veig braços, escuma i la seva cara blanca sota la claror de la lluna.
   </p>
 
   <p>
@@ -2079,7 +1958,7 @@ if (bg) {
 <<set $followed_lighthouse = true>>
 <<set $waited_for_lighthouse = true>>
 <<set $no_return = true>>
-<<set $bg = "images/wait-for-lighthouse.png">>
+<<set $bg = "images/wait-for-lighthouse.webp">>
 
 <div class="scene-box">
   <h1>Esperar la llum</h1>
@@ -2087,29 +1966,23 @@ if (bg) {
   <p>
     Decidim esperar.
     <br>
-    Abaixem la vela i deixem la barca quieta, com si no moure’ns pogués fer que el món tornés al seu lloc.
+    Deixem els rems i  la barca quieta, esperant el far.
     <br>
-    El far tornarà.
-    <br>
-    Ho penso una vegada. Després una altra.
-    <br>
-    Després només m’ho repeteixo.
+    "El far tornarà."   Ho penso una vegada. Després una altra.
   </p>
 
   <p>
     Però la llum no torna.
     <br>
-    El cap del nord s’ha perdut dins la foscor. La costa ja no és una línia, només una taca baixa i incerta.
+    El cap del nord s’ha perdut dins la foscor. La costa ja no és veu amb claredat, només una taca baixa i incerta.
     <br>
-    L’aigua colpeja el buc per un costat. Després per l’altre. Després des de sota.
+    L’aigua colpeja el buc per un costat. Després per l’altre...
   </p>
 
   <p>
     Llavors veiem la claror sota la barca.
     <br>
-    No ve del cel. No ve del far. Neix al fons del mar, freda i blava, com un ull obrint-se sota l’aigua.
-    <br>
-    Els peixos pugen de panxa enlaire, pàl·lids, brillants.
+    No ve del far. Neix al fons del mar, blava acompanyada de diferents peixos que giravoleteixen al seu voltant.
   </p>
 
   <p>
@@ -2144,29 +2017,21 @@ if (bg) {
 <<set $warned_harbour = true>>
 <<set $warned_salt_gardens = true>>
 <<set $time += 2>>
-<<set $bg = "images/warn-both-places.png">>
+<<set $bg = "images/warn-both-places.webp">>
 
 <div class="scene-box">
   <h1>Intentar arribar a tot</h1>
 
   <p>
-    Corro primer cap al port i després cap als jardins de sal, o potser al revés.
+    Corro primer cap al port i després cap als jardins de sal.
     <br>
-    Després només recordo fanals, fang, escuma, sal i la llista arrugada a la mà.
-  </p>
-
-  <p>
-    Avisa’ls tots.
-    <br>
-    Això em repeteixo.
+    Només recordo fanals, fang, aigua, sal i la llista arrugada a la mà.
+<br>
+    Em repeteixo constantment que els he d'avisar a tots.
     <br>
     Avisa’ls tots, encara que cada carrer sembli més llarg que abans.
   </p>
-
-  <p>
-    Quan torno cap al centre, ja sé que he perdut temps.
-  </p>
-
+  
   <div class="choices">
     <<if $time >= 3>>
       [[Continuar.->TooLateDeadEnd]]
@@ -2180,7 +2045,7 @@ if (bg) {
 :: Warn Harbour [Chapel] {"position":"950,1700","size":"100,100"}
 <<set $warned_harbour = true>>
 <<set $time += 1>>
-<<set $bg = "images/warn-harbour.png">>
+<<set $bg = "images/warn-harbour.webp">>
 
 <div class="scene-box">
   <h1>El port</h1>
@@ -2192,9 +2057,9 @@ if (bg) {
   </p>
 
   <p>
-    Algunes persones m’escolten.
+    Algunes persones m’escolten i posen rumb cap a la capella.
     <br>
-    Altres miren la mar com si encara els degués algú.
+    Altres miren la mar esperant els familiars i amics.
   </p>
 
   <div class="choices">
@@ -2206,7 +2071,7 @@ if (bg) {
 :: Warn Salt Gardens [Chapel] {"position":"1250,1700","size":"100,100"}
 <<set $warned_salt_gardens = true>>
 <<set $time += 1>>
-<<set $bg = "images/warn-salt-gardens.png">>
+<<set $bg = "images/warn-salt-gardens.webp">>
 
 <div class="scene-box">
   <h1>Els jardins de sal</h1>
@@ -2230,7 +2095,7 @@ if (bg) {
 
 
 :: Wounded Stranger [Chapel] {"position":"1250,1875","size":"100,100"}
-<<set $bg = "images/wounded-stranger.png">>
+<<set $bg = "images/wounded-stranger.webp">>
 
 <div class="scene-box">
   <h1>La persona ferida</h1>
